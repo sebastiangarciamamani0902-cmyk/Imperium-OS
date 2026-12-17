@@ -68,7 +68,14 @@ Los límites anteriores se deben contrastar de nuevo con `engine/entitlement.js`
 >
 > **Fallback:** si los efectos perjudican legibilidad, rendimiento o accesibilidad, se reducen a fondos estáticos y transiciones breves.
 
-El fondo combina gradientes ambientales cian y naranja, retícula de bajo contraste y partículas escasas. No se usarán videos de fondo, canvas continuo ni efectos que dependan de movimiento constante. `prefers-reduced-motion` desactiva animaciones no esenciales.
+El fondo combina gradientes ambientales cian y naranja, una retícula estática de bajo contraste y pocas partículas. Para que el sitio no se sienta pesado:
+
+- Los gradientes se dibujan con `radial-gradient` y `linear-gradient` nativos, sin `filter: blur()` sobre elementos grandes.
+- Solo se animan `transform` y `opacity` de una o dos capas de luz, nunca `background-position`, `filter` ni `box-shadow`.
+- No se usa `backdrop-filter` en tarjetas, botones ni ventanas; el fondo de la navegación es un color casi sólido.
+- No hay tilt 3D con el puntero, contadores con `requestAnimationFrame` ni animaciones continuas dentro del contenido.
+- Las microinteracciones se limitan a hover, foco y transiciones breves de color, borde y desplazamiento.
+- En móvil y con `prefers-reduced-motion`, las capas de luz quedan estáticas.
 
 > **Why & What - conservar el sitio estático**
 >
@@ -127,11 +134,14 @@ La landing seguirá usando archivos estáticos:
 - `site.js`: menú móvil, idioma, demo del popup, FAQ, revelado al desplazarse, modal y botones de checkout.
 - `desktop.html`: archivo separado con el contenido Desktop preservado.
 
-No se añadirán bibliotecas externas de animación ni framework. Las interacciones principales funcionarán sin ratón. Si JavaScript falla, el contenido esencial y los enlaces a Chrome Web Store seguirán visibles.
+No se añadirán bibliotecas externas de animación ni framework. El JavaScript se limita a idioma, menú móvil, FAQ, demo del popup y modal de checkout. Las interacciones principales funcionarán sin ratón. Si JavaScript falla, el contenido esencial y los enlaces a Chrome Web Store seguirán visibles.
 
 ## 7. Privacidad, accesibilidad y rendimiento
 
 - No se añadirá analítica ni carga de datos del usuario como parte de esta propuesta.
+- La tipografía se limita a dos familias como máximo y pocos pesos, con `display=swap`; el texto de párrafo usará una pila de sistema si la fuente descargada no está lista.
+- Las imágenes decorativas se sustituyen por SVG o CSS cuando sea posible. Las capturas se convierten a WebP/AVIF, llevan `width`, `height`, `loading="lazy"` y `decoding="async"` salvo la imagen principal del primer pantallazo.
+- Presupuesto orientativo: JavaScript final menor de 8 KB, CSS menor de 20 KB sin comprimir, sin imágenes mayores de 120 KB en la parte superior y sin bloqueos de render por fuentes o scripts de terceros.
 - Los efectos decorativos serán `aria-hidden`; los controles tendrán nombres accesibles y estados correctos.
 - Contraste suficiente, foco de teclado visible y estructura de encabezados ordenada.
 - El menú móvil y el acordeón FAQ se podrán usar por teclado y lector de pantalla.
@@ -150,13 +160,15 @@ No se añadirán bibliotecas externas de animación ni framework. Las interaccio
 7. Navegación, idioma, FAQ y modal se pueden operar con teclado.
 8. Con movimiento reducido activo, no se ejecutan animaciones ambientales o de scroll no esenciales.
 9. Si JavaScript está deshabilitado, título, explicación, precios, enlaces principales y políticas siguen accesibles.
-10. La versión local se revisa visualmente y los enlaces internos y externos se validan antes del push. No se automatizará Chrome para esta verificación.
+10. El sitio no usa `filter: blur()` en elementos de fondo grandes, `backdrop-filter` en tarjetas o navegación, animaciones de `background-position` ni bucles de animación en JavaScript.
+11. El desplazamiento y las interacciones se mantienen fluidos en un portátil modesto; no hay saltos de layout por imágenes sin dimensiones.
+12. La versión local se revisa visualmente y los enlaces internos y externos se validan antes del push. No se automatizará Chrome para esta verificación.
 
 ## 9. Beneficios y costes
 
 La landing puede explicar mejor el producto y separar claramente instalación gratuita de compra PRO. Mantener HTML/CSS/JS evita el coste de migrar y desplegar un sistema de build. La identidad cian/naranja sigue reconocible sin dominar el texto.
 
-El coste es mantener manualmente traducciones y contenido duplicado entre idiomas. Sin checkout configurado, la web informará del estado y no podrá completar ventas. Una demo visual también requiere cuidado para no mostrar controles o funciones que no existan en la extensión.
+El coste es mantener manualmente traducciones y contenido duplicado entre idiomas. Sin checkout configurado, la web informará del estado y no podrá completar ventas. Una demo visual también requiere cuidado para no mostrar controles o funciones que no existan en la extensión. Renunciar a efectos de desenfoque y parallax reduce el espectáculo visual, pero mantiene la sensación premium mediante composición, tipografía, luz y movimiento pausado.
 
 ## 10. Preguntas abiertas
 
