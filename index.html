@@ -1,557 +1,358 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#04070c">
-  <meta name="description" content="Imperium OS is the Chrome extension that puts your browser under control: White List, Black List, YouTube Apostles, anti-dopamine filter, tab limiter and more. Free to install, PRO for life with a one-time payment.">
-  <meta property="og:title" content="Imperium OS — Take back your browser">
-  <meta property="og:description" content="The all-in-one Chrome protection suite for deep work. Free to install. PRO lifetime license for a one-time payment.">
+  <meta name="description" content="Imperium OS: extensión de Chrome para controlar tu navegador. White List, Black List, Apóstoles de YouTube, filtro antidopamina y más. Gratis; PRO con pago único de por vida.">
+  <meta property="og:title" content="Imperium OS — Tu navegador, bajo control">
+  <meta property="og:description" content="Protección y enfoque en una sola extensión de Chrome. Instala gratis o desbloquea PRO con un pago único.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebastiangarciamamani0902-cmyk.github.io/Imperium-OS/">
   <meta property="og:image" content="https://sebastiangarciamamani0902-cmyk.github.io/Imperium-OS/icon512.png">
-  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon512.png">
-  <link rel="apple-touch-icon" href="icon512.png">
-  <title>Imperium OS — Take back your browser | Chrome Extension</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title data-i18n="meta_title">Imperium OS — Tu navegador, bajo control</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip" href="#inicio" data-i18n="skip">Saltar al contenido</a>
 
-  <!-- SVG icon sprite -->
-  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-tabs" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="M8 4h10a3 3 0 0 1 3 3v8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V8a3.5 3.5 0 0 1 7 0v2"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 7.9 7.5 9.5 4.3-1.6 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
-    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12"/><circle cx="4" cy="6.5" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="17.5" r="1.2"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3.2"/><path d="m10.4 9.2 4.4 2.8-4.4 2.8V9.2Z"/></symbol>
-    <symbol id="i-filter" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 3.8v16.4M6.3 6.6a8.2 8.2 0 0 0 0 10.8M17.7 6.6a8.2 8.2 0 0 1 0 10.8"/></symbol>
-    <symbol id="i-tabs" viewBox="0 0 24 24"><rect x="3" y="7.5" width="13" height="11" rx="2.4"/><path d="M8 4.5h10.2A2.8 2.8 0 0 1 21 7.3v8.2"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 7.2 0v2.5M12 14.6v2"/></symbol>
-    <symbol id="i-backup" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.5 5.8M4 19v-4h4"/><path d="M12 8.2v7.6M9.2 11l2.8-2.8L14.8 11"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 9-9M16.2 7.3l2 2M13.5 10l2 2"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5S9.6 5.8 12 3.5Z"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-lock-open" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.4"/><path d="M8.4 10.5V8a3.6 3.6 0 0 1 6.7-1.9"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3.5 8 4.6 4L12 5l3.9 7 4.6-4-1.8 10H5.3L3.5 8Z"/></symbol>
   </svg>
 
-  <div class="bg-effects" aria-hidden="true">
+  <div class="bg" aria-hidden="true">
     <div class="bg-grid"></div>
-    <div class="bg-glow bg-glow-a"></div>
-    <div class="bg-glow bg-glow-b"></div>
-    <div class="bg-glow bg-glow-c"></div>
-    <div class="bg-noise"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
   </div>
 
   <header class="nav" id="nav">
     <div class="nav-inner shell">
-      <a class="brand" href="#top" aria-label="Imperium OS home">
-        <span class="brand-mark"><img src="imperium-lightning.jpeg" alt="" width="36" height="36"></span>
-        <span class="brand-text">IMPERIUM<b>OS</b></span>
+      <a class="brand" href="#inicio" aria-label="Imperium OS">
+        <img src="icon512.png" width="30" height="30" alt="" decoding="async">
+        <span>IMPERIUM<b>OS</b></span>
       </a>
-
-      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#pro">PRO</a>
-        <a href="docs.html">Docs</a>
-        <a href="privacy.html">Privacy</a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="#funciones" data-i18n="nav_features">Funciones</a>
+        <a href="#como-funciona" data-i18n="nav_how">Cómo funciona</a>
+        <a href="#pro" data-i18n="nav_pro">PRO</a>
+        <a href="docs.html" data-i18n="nav_docs">Docs</a>
+        <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
       </nav>
-
-      <div class="nav-actions">
-        <a class="btn btn-primary btn-sm" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">
-          Add to Chrome
-        </a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg><use href="#i-menu"></use></svg>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es" class="on">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="nav_cta">Añadir a Chrome</a>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
-    <div class="mobile-menu" id="mobile-menu" hidden>
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#pro">PRO</a>
-      <a href="docs.html">Docs</a>
-      <a href="privacy.html">Privacy</a>
-      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">Add to Chrome</a>
-    </div>
+    <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Móvil">
+      <a href="#funciones" data-i18n="nav_features">Funciones</a>
+      <a href="#como-funciona" data-i18n="nav_how">Cómo funciona</a>
+      <a href="#pro" data-i18n="nav_pro">PRO</a>
+      <a href="docs.html" data-i18n="nav_docs">Docs</a>
+      <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="nav_cta">Añadir a Chrome</a>
+    </nav>
   </header>
 
-  <main id="main">
-    <span id="top"></span>
-
-    <!-- HERO -->
-    <section class="hero shell">
-      <div class="hero-copy-col">
-        <div class="eyebrow reveal">
-          <span class="pulse-dot"></span>
-          Chrome Extension <span class="eyebrow-sep">/</span> Free + PRO
-        </div>
-
-        <h1 class="hero-title reveal" style="--delay:.05s">
-          TAKE BACK<br>
-          YOUR <span class="grad">BROWSER.</span>
-        </h1>
-
-        <p class="hero-sub reveal" style="--delay:.12s">
-          Imperium OS is the all-in-one Chrome protection suite for deep work:
-          block the noise, lock the rules, and keep your attention where it belongs.
-        </p>
-
-        <div class="hero-cta reveal" style="--delay:.18s">
+  <main>
+    <section class="hero shell" id="inicio">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero_eyebrow">Extensión de Chrome · Gratis + PRO</span></p>
+        <h1><span data-i18n="hero_t1">TU NAVEGADOR,</span><br><em data-i18n="hero_t2">BAJO CONTROL.</em></h1>
+        <p class="lead" data-i18n="hero_sub">Imperium OS reúne protección, límites y enfoque en una sola extensión: bloquea lo que te distrae y mantén tu atención donde importa.</p>
+        <div class="cta-row">
           <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">
-            Add to Chrome — Free
+            <span data-i18n="hero_cta">Añadir a Chrome — Gratis</span>
             <svg><use href="#i-arrow"></use></svg>
           </a>
-          <a class="btn btn-ghost btn-lg" href="#pro">
-            Get PRO · $9.99
-          </a>
+          <a class="btn btn-ghost btn-lg" href="#pro" data-i18n="hero_pro">Ver PRO</a>
         </div>
-
-        <ul class="trust-row reveal" style="--delay:.24s">
-          <li><svg><use href="#i-check"></use></svg> One-time payment</li>
-          <li><svg><use href="#i-check"></use></svg> Lifetime license</li>
-          <li><svg><use href="#i-check"></use></svg> Includes updates</li>
-          <li><svg><use href="#i-check"></use></svg> 7-day refund</li>
+        <ul class="trust">
+          <li><svg><use href="#i-check"></use></svg><span data-i18n="trust_1">Pago único</span></li>
+          <li><svg><use href="#i-check"></use></svg><span data-i18n="trust_2">Licencia de por vida</span></li>
+          <li><svg><use href="#i-check"></use></svg><span data-i18n="trust_3">Actualizaciones incluidas</span></li>
+          <li><svg><use href="#i-check"></use></svg><span data-i18n="trust_4">Reembolso 7 días</span></li>
         </ul>
       </div>
 
-      <div class="hero-visual reveal" style="--delay:.15s" id="hero-visual">
-        <div class="visual-glow"></div>
-
-        <!-- Interactive popup mockup -->
-        <div class="app-window" role="img" aria-label="Imperium OS extension popup preview">
-          <div class="app-titlebar">
-            <div class="win-dots"><span></span><span></span><span></span></div>
-            <span class="app-title">Imperium OS <em>— Chrome Extension</em></span>
-            <span class="status-pill"><span class="pulse-dot"></span> Protected</span>
-          </div>
-
-          <div class="app-body">
-            <div class="app-top">
-              <div class="app-brand">
-                <span class="bolt">⚡</span>
-                <span>IMPERIUM <b>OS</b></span>
-              </div>
-              <div class="app-tabs" role="tablist" aria-label="Popup preview tabs">
-                <button class="mock-tab active" type="button" role="tab" aria-selected="true" data-mock="whitelist">White List</button>
-                <button class="mock-tab" type="button" role="tab" aria-selected="false" data-mock="apostles">Apostles</button>
-                <button class="mock-tab" type="button" role="tab" aria-selected="false" data-mock="blacklist">Black List</button>
-              </div>
-            </div>
-
-            <div class="mock-panels">
-              <div class="mock-panel active" data-panel="whitelist">
-                <div class="mock-head">
-                  <span>Trusted sites</span>
-                  <span class="mock-count">5 allowed</span>
-                </div>
-                <ul class="mock-list">
-                  <li><span class="site-fav c1">G</span><span class="site-name">github.com</span><span class="tag ok">Allowed</span></li>
-                  <li><span class="site-fav c2">N</span><span class="site-name">notion.so</span><span class="tag ok">Allowed</span></li>
-                  <li><span class="site-fav c3">F</span><span class="site-name">figma.com</span><span class="tag ok">Allowed</span></li>
-                  <li><span class="site-fav c4">D</span><span class="site-name">docs.python.org</span><span class="tag ok">Allowed</span></li>
-                </ul>
-                <div class="mock-add">
-                  <span class="prompt">›_</span>
-                  <span class="placeholder">Add a trusted domain…</span>
-                  <span class="plus">+</span>
-                </div>
-              </div>
-
-              <div class="mock-panel" data-panel="apostles">
-                <div class="mock-head">
-                  <span>Your Apostles</span>
-                  <span class="mock-count">2 / 10</span>
-                </div>
-                <ul class="mock-list">
-                  <li><span class="site-fav av1">M</span><span class="site-name">Mr. Tabs <small>@mrtabs</small></span><span class="tag pro">PRO slot</span></li>
-                  <li><span class="site-fav av2">F</span><span class="site-name">Fireship <small>@Fireship</small></span><span class="tag ok">Allowed</span></li>
-                </ul>
-                <div class="mock-add">
-                  <span class="prompt">›_</span>
-                  <span class="placeholder">@handle, name or channel URL…</span>
-                  <span class="plus">+</span>
-                </div>
-              </div>
-
-              <div class="mock-panel" data-panel="blacklist">
-                <div class="mock-head">
-                  <span>Temporary Black List</span>
-                  <span class="mock-count">3 blocked</span>
-                </div>
-                <ul class="mock-list">
-                  <li><span class="site-fav bl1">X</span><span class="site-name">x.com</span><span class="tag danger">1D · 1W · 1M</span></li>
-                  <li><span class="site-fav bl2">T</span><span class="site-name">tiktok.com</span><span class="tag danger">Permanent</span></li>
-                  <li><span class="site-fav bl3">R</span><span class="site-name">reddit.com</span><span class="tag danger">30 days</span></li>
-                </ul>
-                <div class="mock-add">
-                  <span class="prompt">›_</span>
-                  <span class="placeholder">Domain or URL to block…</span>
-                  <span class="plus">+</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="mock-footer">
-              <div class="mock-feature on"><svg><use href="#i-filter"></use></svg> Focus filter</div>
-              <div class="mock-feature"><svg><use href="#i-lock"></use></svg> Seal</div>
-              <div class="mock-feature"><svg><use href="#i-tabs"></use></svg> Max tabs</div>
+      <div class="hero-visual reveal">
+        <div class="app-window" aria-label="Vista previa del popup de Imperium OS">
+          <div class="app-top">
+            <span class="app-brand">⚡ IMPERIUM OS</span>
+            <div class="mock-tabs" role="tablist" aria-label="Vista previa">
+              <button type="button" class="mock-tab active" data-mock="whitelist" data-i18n="mock_tab_whitelist">White List</button>
+              <button type="button" class="mock-tab" data-mock="apostles" data-i18n="mock_tab_apostles">Apóstoles</button>
+              <button type="button" class="mock-tab" data-mock="blacklist" data-i18n="mock_tab_blacklist">Black List</button>
             </div>
           </div>
-        </div>
-
-        <!-- Floating cards -->
-        <div class="float-card float-pro">
-          <span class="fc-icon"><svg><use href="#i-crown"></use></svg></span>
-          <div>
-            <strong>PRO ACTIVE</strong>
-            <small>Lifetime license</small>
+          <div class="mock-panels">
+            <div class="mock-panel active" data-panel="whitelist">
+              <div class="mock-head"><span data-i18n="mock_whitelist_head">Sitios permitidos</span><span class="cyan" data-i18n="mock_whitelist_count">4 permitidos</span></div>
+              <ul class="mock-list">
+                <li><i class="fav f1">G</i><span>github.com</span><em data-i18n="mock_allowed">Permitido</em></li>
+                <li><i class="fav f2">N</i><span>notion.so</span><em data-i18n="mock_allowed">Permitido</em></li>
+                <li><i class="fav f3">F</i><span>figma.com</span><em data-i18n="mock_allowed">Permitido</em></li>
+                <li><i class="fav f4">D</i><span>docs.python.org</span><em data-i18n="mock_allowed">Permitido</em></li>
+              </ul>
+              <div class="mock-add"><span class="cyan">›_</span><span data-i18n="mock_whitelist_placeholder">Añadir un dominio de confianza…</span><b>+</b></div>
+            </div>
+            <div class="mock-panel" data-panel="apostles">
+              <div class="mock-head"><span data-i18n="mock_apostles_head">Tus Apóstoles</span><span class="cyan" data-i18n="mock_apostles_count">2 / 10</span></div>
+              <ul class="mock-list">
+                <li><i class="fav av1">M</i><span>Mr. Tabs <small>@MrTabs</small></span><em class="gold" data-i18n="mock_pro_slot">Cupo PRO</em></li>
+                <li><i class="fav av2">F</i><span>Fireship <small>@Fireship</small></span><em data-i18n="mock_allowed">Permitido</em></li>
+              </ul>
+              <div class="mock-add"><span class="cyan">›_</span><span data-i18n="mock_apostles_placeholder">@handle, nombre o URL de canal…</span><b>+</b></div>
+            </div>
+            <div class="mock-panel" data-panel="blacklist">
+              <div class="mock-head"><span data-i18n="mock_blacklist_head">Black List temporal</span><span class="cyan" data-i18n="mock_blacklist_count">3 bloqueados</span></div>
+              <ul class="mock-list">
+                <li><i class="fav b1">X</i><span>x.com</span><em data-i18n="mock_blocked">Bloqueado</em></li>
+                <li><i class="fav b2">T</i><span>tiktok.com</span><em data-i18n="mock_blocked">Bloqueado</em></li>
+                <li><i class="fav b3">R</i><span>reddit.com</span><em data-i18n="mock_blocked">Bloqueado</em></li>
+              </ul>
+              <div class="mock-add"><span class="cyan">›_</span><span data-i18n="mock_blacklist_placeholder">Dominio o URL para bloquear…</span><b>+</b></div>
+            </div>
           </div>
-        </div>
-
-        <div class="float-card float-shield">
-          <span class="fc-icon cyan"><svg><use href="#i-shield"></use></svg></span>
-          <div>
-            <strong>Uninstall lock</strong>
-            <small>Guard active</small>
+          <div class="mock-foot">
+            <span class="on" data-i18n="mock_pill_focus">Filtro de enfoque</span>
+            <span data-i18n="mock_pill_seal">Sello YouTube</span>
+            <span data-i18n="mock_pill_tabs">Límite de pestañas</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STATS BAR -->
-    <section class="stats shell reveal" aria-label="Imperium OS numbers">
-      <div class="stat">
-        <strong><span data-count="20">20</span></strong>
-        <span>Languages</span>
-      </div>
-      <div class="stat">
-        <strong><span data-count="50">50</span>K+</strong>
-        <span>Filtering rules</span>
-      </div>
-      <div class="stat">
-        <strong><span data-count="10">10</span></strong>
-        <span>YouTube Apostles <small>PRO</small></span>
-      </div>
-      <div class="stat">
-        <strong><span data-count="0">0</span></strong>
-        <span>Accounts required</span>
-      </div>
-    </section>
-
-    <!-- FEATURES -->
-    <section class="section shell" id="features">
+    <section class="section shell" id="funciones">
       <div class="section-head reveal">
-        <span class="kicker">// Inside the extension</span>
-        <h2>Everything your browser<br><em>should have been.</em></h2>
-        <p>Stop stacking five extensions that fight each other. Imperium OS puts protection, limits and focus in one place.</p>
+        <span class="kicker" data-i18n="features_kicker">// Dentro de la extensión</span>
+        <h2 data-i18n="features_title">TODO LO QUE TU NAVEGADOR DEBERÍA TENER.</h2>
+        <p data-i18n="features_sub">Deja de acumular extensiones que se contradicen. Imperium OS pone protección, límites y enfoque en un solo lugar.</p>
       </div>
-
-      <div class="bento">
-        <article class="feature-card span-2 reveal">
-          <div class="fc-visual fc-whitelist">
-            <div class="mini-row"><span class="mini-fav c1">G</span> github.com <span class="tag ok">Allowed</span></div>
-            <div class="mini-row"><span class="mini-fav c2">N</span> notion.so <span class="tag ok">Allowed</span></div>
-            <div class="mini-row dim"><span class="mini-fav">P</span> distracting.example <span class="tag danger">Blocked</span></div>
-          </div>
-          <div class="fc-text">
-            <span class="fc-tag">White List</span>
-            <h3>Only what you allow gets through.</h3>
-            <p>You decide which sites are part of your work. Everything else is filtered before it can steal your attention.</p>
-          </div>
+      <div class="grid features">
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-list"></use></svg></span>
+          <span class="tag free" data-i18n="feat1_tag">Incluido en FREE</span>
+          <h3 data-i18n="feat1_t">White List</h3>
+          <p data-i18n="feat1_d">Tú decides qué sitios forman parte de tu trabajo. El resto se filtra antes de robarte la atención.</p>
         </article>
-
-        <article class="feature-card reveal" style="--delay:.05s">
-          <span class="fc-icon cyan"><svg><use href="#i-filter"></use></svg></span>
-          <span class="fc-tag">Anti-dopamine filter</span>
-          <h3>Color is a reward. Turn it off.</h3>
-          <p>Global grayscale across Chrome with Onyx, Ceniza and Abisal modes, plus a lock you cannot turn off while it runs. <b>PRO</b></p>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-x"></use></svg></span>
+          <span class="tag free" data-i18n="feat2_tag">FREE: 10 sitios · 1 día</span>
+          <h3 data-i18n="feat2_t">Black List</h3>
+          <p data-i18n="feat2_d">Bloquea temporalmente un dominio durante 1 día o amplía hasta 30 días en PRO, con bloqueos permanentes en PRO.</p>
         </article>
-
-        <article class="feature-card reveal" style="--delay:.1s">
-          <span class="fc-icon orange"><svg><use href="#i-play"></use></svg></span>
-          <span class="fc-tag">Apostles</span>
-          <h3>YouTube on your terms.</h3>
-          <p>Keep only the channels you choose. Up to 3 on FREE, 10 on PRO, with a YouTube seal that locks your list for up to 30 days.</p>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-play"></use></svg></span>
+          <span class="tag free" data-i18n="feat3_tag">FREE: 3 · PRO: 10</span>
+          <h3 data-i18n="feat3_t">Apóstoles de YouTube</h3>
+          <p data-i18n="feat3_d">Elige los canales que pueden pasar. Sella tu lista de YouTube para que no puedas cambiarla en un momento de debilidad.</p>
         </article>
-
-        <article class="feature-card reveal">
-          <span class="fc-icon cyan"><svg><use href="#i-list"></use></svg></span>
-          <span class="fc-tag">Black List</span>
-          <h3>Block a site for a day, a month, or forever.</h3>
-          <p>Temporary blocks from 1 day to 30 days, or permanent. FREE: 10 sites / 1 day. PRO: unlimited, up to 30 days.</p>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-eye"></use></svg></span>
+          <span class="tag pro" data-i18n="feat4_tag">Solo PRO</span>
+          <h3 data-i18n="feat4_t">Filtro antidopamina</h3>
+          <p data-i18n="feat4_d">Pasa Chrome a blanco y negro con modos de enfoque y un candado que no puedes apagar mientras corre.</p>
         </article>
-
-        <article class="feature-card reveal" style="--delay:.05s">
-          <span class="fc-icon orange"><svg><use href="#i-lock"></use></svg></span>
-          <span class="fc-tag">Uninstall lock</span>
-          <h3>Built to stay.</h3>
-          <p>The uninstall command is hidden while the guard is active. Because a blocker you can remove in two clicks is not a blocker.</p>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-tabs"></use></svg></span>
+          <span class="tag pro" data-i18n="feat5_tag">Solo PRO</span>
+          <h3 data-i18n="feat5_t">Límite de pestañas</h3>
+          <p data-i18n="feat5_d">Decide cuántas pestañas puedes tener abiertas a la vez y deja de acumular pestañas que nunca lees.</p>
         </article>
-
-        <article class="feature-card span-2 reveal" style="--delay:.1s">
-          <div class="fc-split">
-            <div>
-              <span class="fc-tag">The full control room</span>
-              <h3>Tab limiter, backup, API keys, 20 languages.</h3>
-              <p>Cap open tabs so you stop tab-hoarding, export and import your setup in one click, plug your own YouTube / Google API keys, and use the whole interface in your language.</p>
-            </div>
-            <div class="chip-cloud">
-              <span><svg><use href="#i-tabs"></use></svg> Max tabs</span>
-              <span><svg><use href="#i-backup"></use></svg> Backup import</span>
-              <span><svg><use href="#i-key"></use></svg> Own API keys</span>
-              <span><svg><use href="#i-globe"></use></svg> 20 languages</span>
-              <span><svg><use href="#i-shield"></use></svg> Local-first</span>
-            </div>
-          </div>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-shield"></use></svg></span>
+          <span class="tag pro" data-i18n="feat6_tag">Solo PRO</span>
+          <h3 data-i18n="feat6_t">Control total</h3>
+          <p data-i18n="feat6_d">Importa copias de seguridad, usa tus propias claves API de YouTube y Google y activa la protección contra desinstalación.</p>
         </article>
       </div>
     </section>
 
-    <!-- MANIFESTO -->
-    <section class="manifesto shell reveal">
-      <div class="manifesto-inner">
-        <span class="kicker">// Why Imperium OS</span>
-        <p class="manifesto-text">
-          Other extensions are <em>two clicks to uninstall</em>.
-          Imperium OS combines the rules, the filter, the limits and the
-          <span class="grad">lock</span> into one system that actually keeps you on track.
-        </p>
-        <div class="manifesto-pillars">
-          <div><strong>01</strong><span>All-in-one</span><small>No more extension soup.</small></div>
-          <div><strong>02</strong><span>Hard to bypass</span><small>Guard, seal and lock included.</small></div>
-          <div><strong>03</strong><span>Local-first</span><small>No account. No data collection.</small></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- HOW IT WORKS -->
-    <section class="section shell" id="how">
+    <section class="section shell" id="como-funciona">
       <div class="section-head reveal">
-        <span class="kicker">// Three steps</span>
-        <h2>From chaos to control<br><em>in under a minute.</em></h2>
+        <span class="kicker" data-i18n="how_kicker">// Tres pasos</span>
+        <h2 data-i18n="how_title">DEL CAOS AL CONTROL EN UN MINUTO.</h2>
       </div>
-
       <div class="steps">
         <div class="step reveal">
           <span class="step-num">01</span>
-          <h3>Install from Chrome</h3>
-          <p>Add Imperium OS from the Chrome Web Store. Free forever — no account, no credit card.</p>
+          <h3 data-i18n="step1_t">Instala desde Chrome</h3>
+          <p data-i18n="step1_d">Añade Imperium OS desde la Chrome Web Store. Gratis y sin crear una cuenta.</p>
         </div>
-        <div class="step reveal" style="--delay:.08s">
+        <div class="step reveal">
           <span class="step-num">02</span>
-          <h3>Set your rules</h3>
-          <p>Choose your White List, your Apostles, your Black List and your focus rules. Everything is saved locally.</p>
+          <h3 data-i18n="step2_t">Configura tus reglas</h3>
+          <p data-i18n="step2_d">Elige tu White List, tus Apóstoles y tu Black List. Todo se guarda en tu dispositivo.</p>
         </div>
-        <div class="step reveal" style="--delay:.16s">
+        <div class="step reveal">
           <span class="step-num">03</span>
-          <h3>Lock in and focus</h3>
-          <p>Turn on the filter, seal your list and let Imperium OS keep the browser working for you.</p>
+          <h3 data-i18n="step3_t">Activa el enfoque</h3>
+          <p data-i18n="step3_d">Enciende el filtro, sella tu lista y deja que Imperium OS mantenga tu navegador trabajando para ti.</p>
         </div>
       </div>
     </section>
 
-    <!-- PRO / PRICING -->
     <section class="section shell" id="pro">
       <div class="section-head center reveal">
-        <span class="kicker">// Pricing</span>
-        <h2>Free to start.<br><em>PRO for life.</em></h2>
-        <p>No subscriptions. No hidden renewals. Pay once, keep it forever — updates included.</p>
+        <span class="kicker" data-i18n="pro_kicker">// Precios</span>
+        <h2 data-i18n="pro_title">GRATIS PARA EMPEZAR. PRO PARA SIEMPRE.</h2>
+        <p data-i18n="pro_sub">Sin suscripciones ni renovaciones ocultas. Paga una vez y conserva Imperium OS PRO con actualizaciones incluidas.</p>
       </div>
-
-      <div class="pricing-grid">
+      <div class="pricing">
         <article class="price-card reveal">
-          <div class="price-head">
-            <span class="plan-name">FREE</span>
-            <p class="plan-for">Start taking control</p>
-            <div class="price"><span class="currency">$</span><span class="amount">0</span><span class="period">/ forever</span></div>
-          </div>
+          <span class="plan" data-i18n="price_free_plan">FREE</span>
+          <p class="plan-for" data-i18n="price_free_for">Empieza a tomar el control</p>
+          <div class="price"><span>$</span><strong>0</strong><small data-i18n="price_free_period">para siempre</small></div>
           <ul class="check-list">
-            <li><svg><use href="#i-check"></use></svg> Up to 3 YouTube Apostles</li>
-            <li><svg><use href="#i-check"></use></svg> Black List: 10 sites · 1 day</li>
-            <li><svg><use href="#i-check"></use></svg> YouTube seal: 1 day</li>
-            <li><svg><use href="#i-check"></use></svg> White List &amp; niche blocking</li>
-            <li><svg><use href="#i-check"></use></svg> Backup export</li>
-            <li><svg><use href="#i-check"></use></svg> 20 languages</li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f1">Hasta 3 Apóstoles de YouTube</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f2">Black List: hasta 10 sitios · 1 día</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f3">Sello de YouTube: 1 día</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f4">White List y bloqueo por nichos</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f5">Exportar copia de seguridad</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f6">Interfaz en 20 idiomas</span></li>
           </ul>
-          <a class="btn btn-outline btn-block" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">Add to Chrome</a>
+          <a class="btn btn-outline btn-full" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="price_free_cta">Añadir a Chrome</a>
         </article>
-
-        <article class="price-card pro reveal" style="--delay:.08s">
-          <div class="pro-glow" aria-hidden="true"></div>
-          <div class="price-head">
-            <div class="plan-row">
-              <span class="plan-name">PRO</span>
-              <span class="badge">FOUNDER · $9.99</span>
-            </div>
-            <p class="plan-for">The full control room</p>
-            <div class="price"><span class="currency">$</span><span class="amount">9.99</span><span class="period">one-time</span></div>
-            <p class="price-note">Lifetime license · Updates included · 7-day full refund</p>
-          </div>
+        <article class="price-card pro reveal">
+          <div class="plan-row"><span class="plan" data-i18n="price_pro_plan">PRO</span><span class="badge" data-i18n="price_pro_badge">PRECIO FUNDADOR · $9.99</span></div>
+          <p class="plan-for" data-i18n="price_pro_for">La sala de control completa</p>
+          <div class="price"><span>$</span><strong>9.99</strong><small data-i18n="price_pro_period">USD · pago único</small></div>
+          <p class="price-note" data-i18n="price_pro_note">Licencia de por vida · Actualizaciones incluidas · Reembolso total 7 días</p>
           <ul class="check-list">
-            <li><svg><use href="#i-check"></use></svg> <b>10</b> YouTube Apostles</li>
-            <li><svg><use href="#i-check"></use></svg> <b>Unlimited</b> Black List, up to 30 days</li>
-            <li><svg><use href="#i-check"></use></svg> YouTube seal: up to <b>30 days</b></li>
-            <li><svg><use href="#i-check"></use></svg> Anti-dopamine filter + lock</li>
-            <li><svg><use href="#i-check"></use></svg> Tab limiter</li>
-            <li><svg><use href="#i-check"></use></svg> Backup import</li>
-            <li><svg><use href="#i-check"></use></svg> Your own API keys (YouTube &amp; Google)</li>
-            <li><svg><use href="#i-check"></use></svg> Uninstall guard</li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f1">Hasta 10 Apóstoles de YouTube</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f2">Black List ilimitada · hasta 30 días</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f3">Sello de YouTube: hasta 30 días</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f4">Filtro antidopamina + candado</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f5">Límite de pestañas</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f6">Importar copia de seguridad</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f7">Claves API propias (YouTube y Google)</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f8">Protección contra desinstalación</span></li>
           </ul>
-          <button class="btn btn-buy btn-block" type="button" data-checkout>
-            Get Imperium OS PRO
+          <button type="button" class="btn btn-buy btn-full" data-checkout>
+            <span data-i18n="price_pro_cta">Comprar Imperium OS PRO</span>
             <svg><use href="#i-arrow"></use></svg>
           </button>
-          <p class="price-foot">One payment. Your key. Your license.</p>
+          <p class="price-foot" data-i18n="price_pro_foot">Un pago. Tu clave. Tu licencia.</p>
         </article>
       </div>
-
       <div class="pricing-note reveal">
-        <span><svg><use href="#i-shield"></use></svg> Secure checkout</span>
-        <span><svg><use href="#i-key"></use></svg> 1 activation per key</span>
-        <span><svg><use href="#i-backup"></use></svg> Reinstall? Your key is backed up in Chrome Sync</span>
-        <span><svg><use href="#i-lock-open"></use></svg> 7-day refund, no drama</span>
+        <span><svg><use href="#i-shield"></use></svg><span data-i18n="pricing_n1">Pago seguro</span></span>
+        <span><svg><use href="#i-lock"></use></svg><span data-i18n="pricing_n2">1 activación por clave</span></span>
+        <span><svg><use href="#i-check"></use></svg><span data-i18n="pricing_n3">Reembolso total en 7 días</span></span>
+        <span><svg><use href="#i-check"></use></svg><span data-i18n="pricing_n4">20 idiomas en la extensión</span></span>
       </div>
     </section>
 
-    <!-- FAQ -->
     <section class="section shell" id="faq">
       <div class="section-head reveal">
-        <span class="kicker">// FAQ</span>
-        <h2>Questions,<br><em>answered.</em></h2>
+        <span class="kicker" data-i18n="faq_kicker">// Preguntas frecuentes</span>
+        <h2 data-i18n="faq_title">PREGUNTAS, RESPONDIDAS.</h2>
       </div>
-
       <div class="faq reveal">
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            Is Imperium OS free?
-            <span class="faq-icon"><svg><use href="#i-check"></use></svg></span>
-          </button>
-          <div class="faq-a"><p>Yes. You can install the extension and use the FREE plan forever. PRO unlocks the full control room with a one-time payment.</p></div>
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq1_q">¿Imperium OS es gratis?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="faq1_a">Sí. Puedes instalar la extensión y usar el plan FREE para siempre. PRO desbloquea la sala de control completa con un pago único.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            Is PRO a subscription?
-            <span class="faq-icon"><svg><use href="#i-check"></use></svg></span>
-          </button>
-          <div class="faq-a"><p>No. PRO is a one-time payment of $9.99 (founder price). Your license is valid for life and includes future updates of Imperium OS.</p></div>
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq2_q">¿PRO es una suscripción?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="faq2_a">No. PRO es un pago único de 9.99 USD a precio fundador. Tu licencia es de por vida e incluye actualizaciones de Imperium OS.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            How do I activate my PRO key?
-            <span class="faq-icon"><svg><use href="#i-check"></use></svg></span>
-          </button>
-          <div class="faq-a"><p>Open the extension → Settings → License → “I already have a key” → paste your key → Activate. The badge turns PRO instantly.</p></div>
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq3_q">¿Cómo activo mi clave PRO?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="faq3_a">Abre la extensión → Ajustes → Licencia → “Ya tengo una clave” → pega tu clave → Activar. El indicador cambia a PRO al instante.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            What happens if I uninstall the extension or change computers?
-            <span class="faq-icon"><svg><use href="#i-check"></use></svg></span>
-          </button>
-          <div class="faq-a"><p>Your license is not tied to one installation. Reinstall the extension and paste your key again, or let Chrome Sync restore it automatically if you are signed into the same Chrome profile. If you run into the activation limit after a reinstall, contact support with your receipt and we will restore it.</p></div>
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq4_q">¿Qué pasa si desinstalo la extensión o cambio de equipo?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="faq4_a">La licencia no queda atada a una sola instalación: reinstala la extensión y vuelve a pegar tu clave. Si tienes un problema con el límite de activaciones, contacta con soporte con tu recibo.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            Can I share my key with someone else?
-            <span class="faq-icon"><svg><use href="#i-check"></use></svg></span>
-          </button>
-          <div class="faq-a"><p>Each key is for one person and one activation. If a second device tries to activate the same key, it will be blocked.</p></div>
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq5_q">¿Puedo compartir mi clave?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="faq5_a">Cada clave es para uso personal y una activación. Si otro dispositivo intenta activar la misma clave, se bloqueará.</p></div>
         </div>
         <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            Do you collect my data?
-            <span class="faq-icon"><svg><use href="#i-check"></use></svg></span>
-          </button>
-          <div class="faq-a"><p>No. Your lists, settings and rules stay on your device. No account is required. Read the full <a href="privacy.html">privacy policy</a>.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" type="button" aria-expanded="false">
-            What is the refund policy?
-            <span class="faq-icon"><svg><use href="#i-check"></use></svg></span>
-          </button>
-          <div class="faq-a"><p>If PRO is not for you, request a full refund within 7 days of purchase. No long forms, no interrogation.</p></div>
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq6_q">¿Tenéis política de reembolso y privacidad?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="faq6_a">Sí: reembolso total durante los primeros 7 días. Tus listas, ajustes y reglas permanecen en tu dispositivo; consulta la política de privacidad para más detalles.</p></div>
         </div>
       </div>
     </section>
 
-    <!-- FINAL CTA -->
-    <section class="cta-section shell reveal">
-      <div class="cta-panel">
-        <div class="cta-glow" aria-hidden="true"></div>
-        <span class="kicker">// Your move</span>
-        <h2>YOUR ATTENTION<br>IS THE PRODUCT.<br><em>TAKE IT BACK.</em></h2>
-        <p>Install Imperium OS free, or unlock everything for life with a single payment.</p>
-        <div class="cta-actions">
+    <section class="cta-section shell" id="empezar">
+      <div class="cta-panel reveal">
+        <span class="kicker" data-i18n="cta_kicker">// Tu turno</span>
+        <h2><span data-i18n="cta_t1">TU ATENCIÓN</span><br><span data-i18n="cta_t2">ES EL PRODUCTO.</span><br><em data-i18n="cta_t3">RECUPÉRALA.</em></h2>
+        <p data-i18n="cta_sub">Instala Imperium OS gratis o desbloquea todo para siempre con un solo pago.</p>
+        <div class="cta-row center">
           <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">
-            Add to Chrome — Free
-            <svg><use href="#i-arrow"></use></svg>
+            <span data-i18n="cta_cta">Añadir a Chrome — Gratis</span><svg><use href="#i-arrow"></use></svg>
           </a>
-          <button class="btn btn-buy btn-lg" type="button" data-checkout>Get PRO · $9.99</button>
+          <button type="button" class="btn btn-buy btn-lg" data-checkout data-i18n="cta_pro">Obtener PRO · $9.99</button>
         </div>
-        <div class="cta-meta">One-time payment · Lifetime license · 7-day refund</div>
+        <p class="cta-note" data-i18n="cta_note">Pago único · Licencia de por vida · Reembolso 7 días</p>
       </div>
     </section>
   </main>
 
   <footer class="footer">
     <div class="footer-inner shell">
-      <div class="footer-brand">
-        <a class="brand" href="#top" aria-label="Imperium OS home">
-          <span class="brand-mark"><img src="imperium-lightning.jpeg" alt="" width="32" height="32"></span>
-          <span class="brand-text">IMPERIUM<b>OS</b></span>
-        </a>
-        <p>Produce. Learn. Dominate.</p>
+      <div>
+        <a class="brand" href="#inicio"><img src="icon512.png" width="28" height="28" alt="" loading="lazy"><span>IMPERIUM<b>OS</b></span></a>
+        <p data-i18n="footer_tagline">Produce. Aprende. Domina.</p>
       </div>
       <div class="footer-cols">
         <div>
-          <span class="footer-title">Product</span>
-          <a href="#features">Features</a>
-          <a href="#pro">PRO</a>
+          <span class="footer-title" data-i18n="footer_product">Producto</span>
+          <a href="#funciones" data-i18n="nav_features">Funciones</a>
+          <a href="#pro" data-i18n="nav_pro">PRO</a>
           <a href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">Chrome Web Store</a>
         </div>
         <div>
-          <span class="footer-title">Resources</span>
-          <a href="docs.html">Docs</a>
-          <a href="script.html">Advanced install</a>
-          <a href="#faq">FAQ</a>
+          <span class="footer-title" data-i18n="footer_resources">Recursos</span>
+          <a href="docs.html" data-i18n="nav_docs">Docs</a>
+          <a href="script.html" data-i18n="footer_install">Instalación avanzada</a>
+          <a href="#faq" data-i18n="footer_faq">FAQ</a>
         </div>
         <div>
-          <span class="footer-title">Legal</span>
-          <a href="privacy.html">Privacy</a>
-          <a href="privacy.html">Refund policy</a>
-          <a href="#top">Back to top ↑</a>
+          <span class="footer-title" data-i18n="footer_legal">Legal</span>
+          <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
+          <a href="#faq" data-i18n="footer_refund">Reembolso</a>
+          <a href="#inicio" data-i18n="footer_back">Volver arriba ↑</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom shell">
-      <span>IMPERIUM OS © 2026</span>
-      <span>Built for deep work.</span>
+      <span>IMPERIUM OS © 2026</span><span data-i18n="footer_made">Hecho para el trabajo profundo.</span>
     </div>
   </footer>
 
-  <!-- Checkout modal (shown until a checkout URL is configured in site.js) -->
-  <div class="modal" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="checkout-title">
+  <div class="modal" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
-      <button class="modal-close" id="modal-close" type="button" aria-label="Close">
-        <svg><use href="#i-x"></use></svg>
-      </button>
-      <span class="modal-icon"><svg><use href="#i-crown"></use></svg></span>
-      <h3 id="checkout-title">Checkout is being connected.</h3>
-      <p>PRO checkout opens very soon. The extension is already free to install — start now and your license will be ready when you are.</p>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar"><svg><use href="#i-x"></use></svg></button>
+      <h3 id="modal-title" data-i18n="modal_title">El checkout se está conectando.</h3>
+      <p data-i18n="modal_body">El pago de PRO abrirá muy pronto. La extensión ya es gratis: instálala ahora y tu licencia estará lista cuando tú quieras.</p>
       <div class="modal-actions">
-        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">Add to Chrome — Free</a>
-        <button class="btn btn-ghost" type="button" id="modal-dismiss">Maybe later</button>
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="modal_cta">Añadir a Chrome — Gratis</a>
+        <button type="button" class="btn btn-ghost" id="modal-dismiss" data-i18n="modal_dismiss">Quizá más tarde</button>
       </div>
     </div>
   </div>
 
+  <script src="site-i18n.js"></script>
   <script src="site.js"></script>
 </body>
 </html>

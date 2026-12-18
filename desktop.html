@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#04070c">
+  <title>Imperium OS — Desktop (archived)</title>
+  <link rel="icon" href="icon512.png">
+  <style>
+    :root{--bg:#04070c;--panel:#0b1420;--cyan:#22e6ff;--orange:#ff9d2e;--text:#eaf6fb;--muted:#8aa0ad;--line:rgba(130,205,225,.16)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",sans-serif;line-height:1.6}
+    .wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+    header{padding:22px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+    header strong{font-family:ui-monospace,Consolas,monospace;letter-spacing:.12em;color:var(--cyan)}
+    header a{color:var(--muted);text-decoration:none;font-size:13px}header a:hover{color:var(--cyan)}
+    .hero{padding:72px 0 48px;text-align:center}
+    h1{font-size:clamp(44px,9vw,96px);line-height:.9;margin:0 0 16px;text-transform:uppercase;letter-spacing:-.02em}
+    .hero p{color:var(--muted);margin:0 auto 26px;max-width:520px}
+    .btn{display:inline-block;background:var(--cyan);color:#031016;padding:13px 22px;border-radius:999px;font-weight:800;text-decoration:none;letter-spacing:.06em;font-size:12px;text-transform:uppercase}
+    .btn:hover{background:var(--orange)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;padding:20px 0 44px}
+    .card{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden}
+    .card img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:#08111b}
+    .card h3{margin:12px 14px 4px;font-size:17px;color:var(--cyan);text-transform:uppercase}
+    .card p{margin:0 14px 16px;color:var(--muted);font-size:13px}
+    .download{margin:20px 0 60px;padding:48px 24px;text-align:center;border:1px solid rgba(255,157,46,.5);border-radius:20px;background:linear-gradient(120deg,rgba(255,157,46,.12),rgba(34,230,255,.06))}
+    .download h2{font-size:clamp(34px,6vw,64px);line-height:.9;margin:0 0 12px;text-transform:uppercase}.download h2 em{color:var(--orange);font-style:normal}
+    .download p{color:var(--muted)}.download small{display:block;margin-top:16px;color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-size:11px}
+    footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:11px;font-family:ui-monospace,Consolas,monospace;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <strong>IMPERIUM OS / DESKTOP</strong>
+      <a href="index.html">← Back to Imperium OS</a>
+    </header>
+
+    <div id="tab-desktop">
+      <section class="hero">
+        <h1>Imperium <span style="color:var(--cyan)">OS</span></h1>
+        <p>Produce. Learn. Dominate.</p>
+        <a class="btn" href="https://github.com/sebastiangarciamamani0902-cmyk/Imperium-OS/releases/download/v32.0.0/ImperiumOS_Setup_32.0.0.exe" download="ImperiumOS_Setup_32.0.0.exe">DOWNLOAD FOR WINDOWS ↓</a>
+      </section>
+
+      <section>
+        <div class="cards">
+          <article class="card"><img loading="lazy" src="screenshots/deep-work.png" alt="Deep Work"><h3>Deep Work</h3><p>Timed missions. Session grades. Real progress.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/ai-analysis.png" alt="AI Analysis"><h3>AI Analysis</h3><p>Turn each session into a sharper next move.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/languages.png" alt="Languages"><h3>16 Languages</h3><p>Full localization. Your language, your rules.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/ranks.png" alt="Ranks"><h3>Ranks</h3><p>Earn ranks from D to S+. Climb the hierarchy.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/reports.png" alt="Reports"><h3>Reports</h3><p>Weekly and monthly performance breakdowns.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/neural-music.png" alt="Neural Music"><h3>Neural Music</h3><p>Focus tracks engineered for deep concentration.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/skins.png" alt="Skins"><h3>Skins</h3><p>Customize your interface. Change the battlefield.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/modes.png" alt="Modes"><h3>Modes</h3><p>Sprint, Deep Work, Meditation. Choose your mission.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/sleep.png" alt="Sleep Guardian"><h3>Sleep Guardian</h3><p>Protect your rest. Enforce shutdown schedules.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/achievements.png" alt="Achievements"><h3>Achievements</h3><p>76 milestones. Unlock them all.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/integrity.png" alt="Integrity"><h3>Integrity</h3><p>Anti-cheat. Tamper-proof session grading.</p></article>
+          <article class="card"><img loading="lazy" src="screenshots/credits-xp.png" alt="Credits and XP"><h3>Credits &amp; XP</h3><p>Earn credits and experience. Fuel your progress.</p></article>
+        </div>
+      </section>
+
+      <section class="download">
+        <h2>MAKE FOCUS<br><em>INEVITABLE.</em></h2>
+        <p>Imperium OS for Windows.</p>
+        <a class="btn" href="https://github.com/sebastiangarciamamani0902-cmyk/Imperium-OS/releases/download/v32.0.0/ImperiumOS_Setup_32.0.0.exe" download="ImperiumOS_Setup_32.0.0.exe">DOWNLOAD FOR WINDOWS ↓</a>
+        <small>SETUP v32.0.0 / WINDOWS 10+</small>
+      </section>
+    </div>
+
+    <footer><span>IMPERIUM OS © 2026 · ARCHIVED DESKTOP PAGE</span><span>Produce. Learn. Dominate.</span></footer>
+  </div>
+</body>
+</html>
