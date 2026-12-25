@@ -116,6 +116,35 @@
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeModal(); });
   }
 
+  /* screenshot lightbox (same tab, close with X / backdrop / Esc) */
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxClose = document.getElementById('lightbox-close');
+  var lightboxLast = null;
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (lightboxLast && typeof lightboxLast.focus === 'function') lightboxLast.focus();
+  }
+  if (lightbox) {
+    each(document.querySelectorAll('.shot a'), function (link) {
+      link.addEventListener('click', function (ev) {
+        var thumb = link.querySelector('img');
+        ev.preventDefault();
+        lightboxLast = document.activeElement;
+        lightboxImg.src = link.getAttribute('href');
+        lightboxImg.alt = thumb ? (thumb.getAttribute('alt') || '') : '';
+        lightbox.hidden = false;
+        document.body.style.overflow = 'hidden';
+        if (lightboxClose) lightboxClose.focus();
+      });
+    });
+    lightbox.addEventListener('click', function (ev) { if (ev.target === lightbox) closeLightbox(); });
+    if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeLightbox(); });
+  }
+
   /* reveal on scroll (one observer, no loops) */
   var revealEls = document.querySelectorAll('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) {
