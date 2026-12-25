@@ -2,10 +2,10 @@
 (function () {
   window.IMPERIUM_I18N = {
     es: {
-      meta_title: 'Imperium OS — Tu navegador, bajo control',
+      meta_title: 'Imperium OS',
       skip: 'Saltar al contenido',
       nav_shots: 'Capturas', nav_why: 'Por qué', nav_how: 'Cómo funciona', nav_pro: 'PRO', nav_docs: 'Docs', nav_privacy: 'Privacidad', nav_cta: 'Añadir a Chrome',
-      hero_t1: 'TU NAVEGADOR,', hero_t2: 'BAJO CONTROL.',
+      hero_t1: 'IMPERIUM', hero_t2: 'OS',
       hero_sub: 'Imperium OS reúne protección, límites y enfoque en una sola extensión: bloquea lo que te distrae y mantén tu atención donde importa.',
       hero_cta: 'Añadir a Chrome — Gratis', hero_pro: 'Ver PRO',
       trust_1: 'Pago único', trust_2: 'Licencia de por vida', trust_3: 'Actualizaciones incluidas', trust_4: 'Reembolso 7 días',
@@ -49,10 +49,10 @@
       modal_title: 'El checkout se está conectando.', modal_body: 'El pago de PRO abrirá muy pronto. La extensión ya es gratis: instálala ahora y tu licencia estará lista cuando tú quieras.', modal_cta: 'Añadir a Chrome — Gratis', modal_dismiss: 'Quizá más tarde'
     },
     en: {
-      meta_title: 'Imperium OS — Your browser, under control',
+      meta_title: 'Imperium OS',
       skip: 'Skip to content',
       nav_shots: 'Screenshots', nav_why: 'Why', nav_how: 'How it works', nav_pro: 'PRO', nav_docs: 'Docs', nav_privacy: 'Privacy', nav_cta: 'Add to Chrome',
-      hero_t1: 'YOUR BROWSER,', hero_t2: 'UNDER CONTROL.',
+      hero_t1: 'IMPERIUM', hero_t2: 'OS',
       hero_sub: 'Imperium OS brings protection, limits and focus into one extension: block what distracts you and keep your attention where it matters.',
       hero_cta: 'Add to Chrome — Free', hero_pro: 'See PRO',
       trust_1: 'One-time payment', trust_2: 'Lifetime license', trust_3: 'Updates included', trust_4: '7-day refund',
