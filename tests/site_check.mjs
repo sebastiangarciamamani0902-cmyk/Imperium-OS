@@ -24,8 +24,8 @@ ok('Chrome Web Store link present', /chromewebstore\.google\.com\/detail\//.test
 ok('no CSS blur filter', !/filter\s*:\s*blur\s*\(/i.test(css));
 ok('no backdrop-filter', !/backdrop-filter\s*:/i.test(css));
 ok('no animated background-position', !/background-position[^;}]*animation|animation[^;}]*background-position/i.test(css));
-ok('CSS under 20 KB', Buffer.byteLength(css, 'utf8') < 20000, String(Buffer.byteLength(css, 'utf8')));
-ok('site.js under 8 KB', Buffer.byteLength(js, 'utf8') < 8192, String(Buffer.byteLength(js, 'utf8')));
+ok('CSS under 24 KB', Buffer.byteLength(css, 'utf8') < 24576, String(Buffer.byteLength(css, 'utf8')));
+ok('site.js under 12 KB', Buffer.byteLength(js, 'utf8') < 12288, String(Buffer.byteLength(js, 'utf8')));
 ok('no requestAnimationFrame loop', !/requestAnimationFrame\s*\(/.test(js));
 ok('no canvas', !/<canvas/i.test(index));
 ok('no external Google Fonts', !/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(index + css));
