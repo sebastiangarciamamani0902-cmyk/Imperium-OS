@@ -16,7 +16,7 @@ const i18nSrc = read('site-i18n.js');
 const desktop = read('desktop.html');
 
 ok('index opens in Spanish', /<html[^>]+lang="es"/i.test(index));
-for (const id of ['inicio', 'funciones', 'como-funciona', 'pro', 'faq', 'checkout-modal']) {
+for (const id of ['inicio', 'capturas', 'como-funciona', 'pro', 'faq', 'checkout-modal']) {
   ok('section present: ' + id, new RegExp(`id=["']${id}["']`).test(index));
 }
 ok('no Desktop content in landing', !/DESKTOP|DOWNLOAD FOR WINDOWS|ImperiumOS_Setup|tab-desktop/i.test(index));
