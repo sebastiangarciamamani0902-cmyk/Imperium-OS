@@ -18,6 +18,10 @@
       var key = el.getAttribute('data-i18n');
       if (typeof dict[key] === 'string') el.textContent = dict[key];
     });
+    each(document.querySelectorAll('[data-i18n-alt]'), function (el) {
+      var altKey = el.getAttribute('data-i18n-alt');
+      if (typeof dict[altKey] === 'string') el.setAttribute('alt', dict[altKey]);
+    });
     document.documentElement.lang = lang;
     each(document.querySelectorAll('[data-lang]'), function (btn) {
       btn.classList.toggle('on', btn.getAttribute('data-lang') === lang);
