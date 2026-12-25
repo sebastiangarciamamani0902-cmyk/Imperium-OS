@@ -1,4 +1,4 @@
-/* Imperium OS landing interactions: language, menu, FAQ, preview, checkout modal, reveal */
+/* Imperium OS landing interactions: language, menu, FAQ, checkout modal, reveal */
 (function () {
   'use strict';
 
@@ -58,17 +58,6 @@
       if (window.innerWidth > 920 && !mobileMenu.hidden) setMenu(false);
     });
   }
-
-  /* interactive popup preview */
-  var mockTabs = document.querySelectorAll('.mock-tab');
-  var mockPanels = document.querySelectorAll('.mock-panel');
-  each(mockTabs, function (tab) {
-    tab.addEventListener('click', function () {
-      var target = tab.getAttribute('data-mock');
-      each(mockTabs, function (t) { t.classList.toggle('active', t === tab); });
-      each(mockPanels, function (p) { p.classList.toggle('active', p.getAttribute('data-panel') === target); });
-    });
-  });
 
   /* FAQ accordion */
   each(document.querySelectorAll('.faq-q'), function (q) {
