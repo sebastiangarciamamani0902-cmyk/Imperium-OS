@@ -26,8 +26,12 @@ ok('no backdrop-filter', !/backdrop-filter\s*:/i.test(css));
 ok('no animated background-position', !/background-position[^;}]*animation|animation[^;}]*background-position/i.test(css));
 ok('CSS under 24 KB', Buffer.byteLength(css, 'utf8') < 24576, String(Buffer.byteLength(css, 'utf8')));
 ok('site.js under 12 KB', Buffer.byteLength(js, 'utf8') < 12288, String(Buffer.byteLength(js, 'utf8')));
-ok('no requestAnimationFrame loop', !/requestAnimationFrame\s*\(/.test(js));
-ok('no canvas', !/<canvas/i.test(index));
+ok('particle animation uses rAF', /requestAnimationFrame\s*\(/.test(js));
+ok('one background particle canvas', (index.match(/<canvas/gi) || []).length === 1 && /<canvas[^>]+id="bg-canvas"/.test(index) && /<canvas[^>]+aria-hidden="true"/.test(index));
+ok('particles pause when tab hidden', /visibilitychange/.test(js) && /document\.hidden/.test(js));
+ok('particles respect reduced motion', /reduceMotion/.test(js) && /prefers-reduced-motion/.test(css));
+ok('particles capped at 30 fps', /1000\s*\/\s*30/.test(js));
+ok('particle canvas layer styled', /\.bg-canvas\{/.test(css));
 ok('no external Google Fonts', !/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(index + css));
 ok('checkout URL central', /var CHECKOUT_URL\s*=\s*['"]/.test(js));
 

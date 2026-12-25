@@ -196,6 +196,83 @@
     });
   }
 
+  /* animated glyph-rain background (single canvas, 30 fps, pauses when hidden) */
+  (function particles() {
+    var canvas = document.getElementById('bg-canvas');
+    if (!canvas || reduceMotion) return;
+    var ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    var GL = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ⊕⊗∞∇∑π√◆◇●◈';
+    var w = 0, h = 0, pts = [], raf = 0, last = 0, lastDraw = 0;
+    var STEP = 1000 / 30;
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    function make(x, y) {
+      var t = Math.random();
+      var tier = t > 0.9 ? 2 : (t > 0.68 ? 1 : 0);
+      var amber = Math.random() < (tier === 2 ? 0.16 : 0.07);
+      return {
+        x: x, y: y,
+        v: rnd(0.08, 0.78),
+        dx: rnd(-0.09, 0.09),
+        ch: GL[Math.floor(Math.random() * GL.length)],
+        size: tier === 2 ? 16 : (tier === 1 ? 12 : 8),
+        op: tier === 2 ? rnd(0.5, 0.95) : (tier === 1 ? rnd(0.15, 0.35) : rnd(0.05, 0.12)),
+        hue: amber ? rnd(34, 46) : (tier === 2 ? rnd(142, 178) : rnd(160, 200)),
+        bright: tier === 2
+      };
+    }
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = w < 700 ? 65 : Math.min(140, Math.round(w * h / 11000));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push(make(Math.random() * w, Math.random() * h));
+    }
+    function frame(now) {
+      raf = requestAnimationFrame(frame);
+      if (now - lastDraw < STEP) return;
+      lastDraw = now;
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,0.08)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.textBaseline = 'top';
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.y -= p.v * dt * 60;
+        p.x += p.dx * dt * 60;
+        if (p.y < -18) { p.y = h + 6; p.x = Math.random() * w; p.ch = GL[Math.floor(Math.random() * GL.length)]; }
+        if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
+        ctx.font = p.size + 'px "Share Tech Mono",monospace';
+        if (p.bright) {
+          ctx.shadowColor = 'hsla(' + p.hue + ',100%,62%,.55)';
+          ctx.shadowBlur = 13;
+          ctx.fillStyle = 'hsla(' + p.hue + ',100%,64%,' + p.op + ')';
+          ctx.fillText(p.ch, p.x, p.y);
+          ctx.shadowBlur = 0;
+        } else {
+          ctx.fillStyle = 'hsla(' + p.hue + ',100%,' + (p.size === 12 ? 48 : 40) + '%,' + p.op + ')';
+          ctx.fillText(p.ch, p.x, p.y);
+        }
+      }
+    }
+    function start() {
+      if (raf || document.hidden || reduceMotion) return;
+      last = lastDraw = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+    function stop() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    resize();
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    start();
+  })();
+
   /* reveal on scroll (one observer, no loops) */
   var revealEls = document.querySelectorAll('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) {
