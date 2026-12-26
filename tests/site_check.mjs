@@ -27,6 +27,7 @@ for (const p of PAGES) {
   ok(label + 'opens in Spanish', /<html[^>]+lang="es"/i.test(h));
   ok(label + 'charset + viewport', /<meta charset="utf-8">/i.test(h) && /name="viewport"/.test(h));
   ok(label + 'one background particle canvas', (h.match(/<canvas/gi) || []).length === 1 && /<canvas[^>]+id="bg-canvas"/.test(h) && /<canvas[^>]+aria-hidden="true"/.test(h));
+  ok(label + 'full background layers (bg, grid, 3 glows)', /<div class="bg" aria-hidden="true">/.test(h) && /<div class="bg-grid"><\/div>/.test(h) && (h.match(/class="bg-glow /g) || []).length === 3);
   ok(label + 'skip link + main', /class="skip"/.test(h) && /<main id="main">/.test(h));
 
   const title = (h.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '';
@@ -92,11 +93,12 @@ ok('site.js under 15 KB', Buffer.byteLength(js, 'utf8') < 15360, String(Buffer.b
 ok('site.js syntax clean', (() => { try { new vm.Script(js); return true; } catch (e) { return false; } })());
 ok('particle animation uses rAF', /requestAnimationFrame\s*\(/.test(js));
 ok('particles pause when tab hidden', /visibilitychange/.test(js) && /document\.hidden/.test(js));
-ok('particles respect reduced motion', /reduceMotion/.test(js) && /prefers-reduced-motion/.test(css));
+ok('particles respect reduced motion', /reduceMotion/.test(js) && /prefers-reduced-motion/.test(css) && /if \(reduceMotion\) \{ frame\(performance\.now\(\), true\); return; \}/.test(js) && /frame\(performance\.now\(\), true\)/.test(js));
 ok('particles capped at 30 fps', /1000\s*\/\s*30/.test(js));
 ok('particle canvas layer styled', /\.bg-canvas\{/.test(css));
 ok('background grid covers full viewport', /\.bg-grid\{[^}]*position:absolute;inset:0/.test(css) && !/\.bg-grid\{[^}]*mask-image/.test(css) && !/\.bg-grid::after/.test(css));
-ok('background fixed with blue left glow + orange glows', /\.bg\{[^}]*position:fixed/.test(css) && /\.bg-glow\.g2\{[^}]*left:-?\d+px[^}]*#2b8cff/.test(css) && /\.bg-glow\.g3\{[^}]*#ffaa00/.test(css));
+ok('background fixed with blue left glow + orange bottom-left glow', /\.bg\{[^}]*position:fixed/.test(css) && /\.bg-glow\.g1\{[^}]*left:-?\d+px[^}]*#2b8cff/.test(css) && /\.bg-glow\.g2\{[^}]*bottom:-?\d+px;left:-?\d+px[^}]*#ff9d00/.test(css));
+ok('particles clearly visible', /opacity:\.86/.test(css) && /size: tier === 2 \? 18 : \(tier === 1 \? 13 : 9\)/.test(js) && /rnd\(0\.16, 0\.32\)/.test(js) && /shadowBlur = 14/.test(js));
 ok('particles use blue and orange palette', /amber \? rnd\(22, 40\) :/.test(js) && /rnd\(196, 222\)/.test(js) && /p\.hue < 60/.test(js));
 ok('no external Google Fonts anywhere', !/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(PAGES.map((p) => html[p]).join('\n') + css + scriptPage));
 ok('checkout URL central', /var CHECKOUT_URL\s*=\s*['"]/.test(js));
