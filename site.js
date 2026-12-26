@@ -241,7 +241,7 @@
     if (!canvas) return;
     var ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return;
-    var GL = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモ⊕⊗∞∇∑π√◆◇●◈';
+    var GL = '0101011010';
     var w = 0, h = 0, pts = [], raf = 0, last = 0, lastDraw = 0;
     var STEP = 1000 / 30;
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -296,8 +296,8 @@
         }
         ctx.font = p.size + 'px "Share Tech Mono",monospace';
         if (p.bright) {
-          ctx.shadowColor = 'hsla(' + p.hue + ',100%,62%,.6)';
-          ctx.shadowBlur = 14;
+          ctx.shadowColor = 'hsla(' + p.hue + ',100%,62%,.55)';
+          ctx.shadowBlur = 9;
           ctx.fillStyle = 'hsla(' + p.hue + ',100%,' + (p.hue < 60 ? 66 : 72) + '%,' + p.op + ')';
           ctx.fillText(p.ch, p.x, p.y);
           ctx.shadowBlur = 0;
