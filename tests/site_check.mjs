@@ -74,6 +74,9 @@ for (const p of ['funciones.html', 'capturas.html', 'como-funciona.html', 'docs.
 ok('[pro.html] checkout modal + buttons', /id="checkout-modal"/.test(html['pro.html']) && /data-checkout/.test(html['pro.html']));
 ok('[pro.html] pricing + comparison + FAQ', ['price-card', 'class="compare"', 'compare_r11_n', 'pfaq6_a'].every((s) => html['pro.html'].includes(s)));
 ok('[funciones.html] 9 feature cards', (html['funciones.html'].match(/<article class="card reveal">/g) || []).length >= 9);
+ok('[funciones.html] cards show real screenshots instead of line icons', (html['funciones.html'].match(/class="card-shot/g) || []).length === 12 && !/card-icon/.test(html['funciones.html']) && /screenshots\/real-whitelist\.webp\?v=20261225[a-z]/.test(html['funciones.html']) && /data-i18n-alt="shot2_alt"/.test(html['funciones.html']));
+ok('feature cards use screenshot previews', /\.card-shot\{[^}]*aspect-ratio:16\/9/.test(css) && /\.card-shot img\{[^}]*object-fit:cover/.test(css) && /\.card-shot\.wide img\{object-fit:contain\}/.test(css) && /@media\(max-width:660px\)\{[^@]*\.card-shot\{margin:-20px -20px 18px\}/.test(css));
+ok('capturas gallery lets background show through', /\.shot\{[^}]*#0e1c2c66/.test(css) && /\.shot a\{[^}]*padding:10px/.test(css) && /\.shot img\{[^}]*border-radius:10px/.test(css));
 ok('[capturas.html] 17 screenshots', (html['capturas.html'].match(/<figure class="shot /g) || []).length === 17);
 ok('[capturas.html] lightbox present', /id="lightbox"/.test(html['capturas.html']) && /id="lightbox-img"/.test(html['capturas.html']));
 ok('index preview shows 6 screenshots', (index.match(/<figure class="shot /g) || []).length === 6);
