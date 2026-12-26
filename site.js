@@ -1,4 +1,4 @@
-/* Imperium OS landing interactions: language, menu, FAQ, checkout modal, reveal */
+/* Imperium OS site interactions: auto language, menu, FAQ, checkout modal, lightbox, particles */
 (function () {
   'use strict';
 
@@ -11,48 +11,66 @@
 
   function each(list, fn) { Array.prototype.forEach.call(list, fn); }
 
-  function applyLang(lang) {
+  function applyLang(lang, save) {
     if (!I18N[lang]) lang = 'es';
     var dict = I18N[lang] || {};
-    each(document.querySelectorAll('[data-i18n]'), function (el) {
-      var key = el.getAttribute('data-i18n');
-      if (typeof dict[key] === 'string') el.textContent = dict[key];
-    });
-    each(document.querySelectorAll('[data-i18n-alt]'), function (el) {
-      var altKey = el.getAttribute('data-i18n-alt');
-      if (typeof dict[altKey] === 'string') el.setAttribute('alt', dict[altKey]);
+    [['data-i18n', 'textContent'], ['data-i18n-alt', 'alt'], ['data-i18n-content', 'content']].forEach(function (p) {
+      each(document.querySelectorAll('[' + p[0] + ']'), function (el) {
+        var v = dict[el.getAttribute(p[0])];
+        if (typeof v === 'string') el[p[1]] = v;
+      });
     });
     document.documentElement.lang = lang;
     each(document.querySelectorAll('[data-lang]'), function (btn) {
-      btn.classList.toggle('on', btn.getAttribute('data-lang') === lang);
+      var on = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    var menuBtn = document.getElementById('menu-toggle');
+    if (menuBtn) {
+      var open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-label', open ? (dict.menu_close || 'Cerrar menú') : (dict.menu_open || 'Abrir menú'));
+    }
+    if (save !== false) { try { localStorage.setItem(LANG_KEY, lang); } catch (e) {} }
     return lang;
   }
 
-  var savedLang = 'es';
-  try { savedLang = localStorage.getItem(LANG_KEY) || 'es'; } catch (e) {}
-  var currentLang = applyLang(savedLang);
+  /* Use the saved choice; otherwise pick ES for Spanish browsers and EN for everyone else.
+     Visitors in any other language can translate the page with their browser. */
+  var startLang = null;
+  try { startLang = localStorage.getItem(LANG_KEY); } catch (e) {}
+  if (!I18N[startLang]) {
+    var browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
+    startLang = /^es\b/i.test(String(browserLang)) ? 'es' : 'en';
+  }
+  var currentLang = applyLang(startLang, false);
 
   each(document.querySelectorAll('[data-lang]'), function (btn) {
     btn.addEventListener('click', function () {
       var nextLang = btn.getAttribute('data-lang');
       if (nextLang === currentLang) return;
-      currentLang = applyLang(nextLang);
+      currentLang = applyLang(nextLang, true);
       document.body.classList.remove('lang-swap');
       void document.body.offsetWidth;
       document.body.classList.add('lang-swap');
     });
   });
 
-  /* nav background, progress bar, scroll-spy and back-to-top */
+  /* mark the current page in the navigation */
+  var page = ((window.location && window.location.pathname) || '').split('/').pop().toLowerCase() || 'index.html';
+  each(document.querySelectorAll('.nav-links a, .mobile-menu a'), function (link) {
+    var href = link.getAttribute('href') || '';
+    if (!href || href.charAt(0) === '#' || /^https?:/.test(href)) return;
+    if (href.split('#')[0].toLowerCase() === page) {
+      link.classList.add('active');
+      link.setAttribute('aria-current', 'page');
+    }
+  });
+
+  /* nav background, progress bar and back-to-top */
   var nav = document.getElementById('nav');
   var progress = document.getElementById('progress');
   var backTop = document.getElementById('back-top');
-  var navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
-  var navSections = ['capturas', 'porque', 'como-funciona', 'pro']
-    .map(function (id) { return document.getElementById(id); })
-    .filter(Boolean);
   function onScroll() {
     var y = window.scrollY || 0;
     if (nav) nav.classList.toggle('scrolled', y > 20);
@@ -61,13 +79,6 @@
       progress.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
     }
     if (backTop) backTop.classList.toggle('show', y > 600);
-    var active = '';
-    each(navSections, function (sec) {
-      if (sec.getBoundingClientRect().top <= 140) active = sec.id;
-    });
-    each(navLinks, function (link) {
-      link.classList.toggle('active', link.getAttribute('href') === '#' + active);
-    });
   }
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
@@ -81,7 +92,8 @@
       mobileMenu.hidden = !open;
       mobileMenu.classList.toggle('open', open);
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      var md = I18N[currentLang] || {};
+      menuBtn.setAttribute('aria-label', open ? (md.menu_close || 'Cerrar menú') : (md.menu_open || 'Abrir menú'));
     };
     menuBtn.addEventListener('click', function () { setMenu(mobileMenu.hidden); });
     each(mobileMenu.querySelectorAll('a'), function (a) {
@@ -195,6 +207,33 @@
       else if (ev.key === 'ArrowRight') showShot(shotIndex + 1);
     });
   }
+
+  /* copy buttons (docs uninstall command) */
+  each(document.querySelectorAll('[data-copy]'), function (btn) {
+    var target = document.getElementById(btn.getAttribute('data-copy'));
+    if (!target) return;
+    btn.addEventListener('click', function () {
+      var d = I18N[currentLang] || {};
+      var text = (target.textContent || '').replace(/^\uFEFF/, '').replace(/^\s+|\s+$/g, '');
+      var label = btn.querySelector('span');
+      function setLabel(t) { if (label) label.textContent = t; }
+      function done() {
+        setLabel(d.copy_done || 'Copiado');
+        setTimeout(function () { applyLang(currentLang, false); }, 2200);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px';
+        document.body.appendChild(ta); ta.select();
+        var good = false;
+        try { good = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (good) done(); else setLabel(d.copy_fail || 'Copia manual');
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback);
+      else fallback();
+    });
+  });
 
   /* animated glyph-rain background (single canvas, 30 fps, pauses when hidden) */
   (function particles() {

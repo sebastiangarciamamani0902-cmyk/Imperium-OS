@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050a13">
-  <meta name="description" content="Imperium OS: extensión de Chrome para controlar tu navegador. White List, Black List, Apóstoles de YouTube, filtro antidopamina y más. Gratis; PRO con pago único de por vida.">
-  <meta property="og:title" content="Imperium OS">
-  <meta property="og:description" content="Protección y enfoque en una sola extensión de Chrome. Instala gratis o desbloquea PRO con un pago único.">
+  <meta name="description" content="Imperium OS: extensión de Chrome para controlar tu navegador. White List, Black List, Apóstoles de YouTube, filtro antidopamina y más. Gratis; PRO con pago único de por vida." data-i18n-content="desc_home">
+  <meta property="og:title" content="Imperium OS — Controla tu navegador">
+  <meta property="og:description" content="Imperium OS: extensión de Chrome para controlar tu navegador. White List, Black List, Apóstoles de YouTube, filtro antidopamina y más. Gratis; PRO con pago único de por vida.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sebastiangarciamamani0902-cmyk.github.io/Imperium-OS/">
   <meta property="og:image" content="https://sebastiangarciamamani0902-cmyk.github.io/Imperium-OS/icon512.png">
   <link rel="icon" href="icon512.png">
-  <title data-i18n="meta_title">Imperium OS</title>
-  <link rel="stylesheet" href="style.css?v=20261225r">
+  <link rel="apple-touch-icon" href="icon512.png">
+  <title data-i18n="title_home">Imperium OS — Controla tu navegador</title>
+  <link rel="stylesheet" href="style.css?v=20261225s">
 </head>
 <body>
-  <a class="skip" href="#inicio" data-i18n="skip">Saltar al contenido</a>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
   <div class="progress" id="progress" aria-hidden="true"></div>
-
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
@@ -28,6 +28,8 @@
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 7-7 2 2-2 2 2 2-3 3-2-2-2 2"/></symbol>
   </svg>
 
   <div class="bg" aria-hidden="true">
@@ -40,22 +42,22 @@
 
   <header class="nav" id="nav">
     <div class="nav-inner shell">
-      <a class="brand" href="#inicio" aria-label="Imperium OS">
+      <a class="brand" href="index.html" aria-label="Imperium OS">
         <img src="icon512.png" width="30" height="30" alt="" decoding="async">
         <span>IMPERIUM<b>OS</b></span>
       </a>
       <nav class="nav-links" aria-label="Principal">
-        <a href="#capturas" data-i18n="nav_shots">Capturas</a>
-        <a href="#porque" data-i18n="nav_why">Por qué</a>
-        <a href="#como-funciona" data-i18n="nav_how">Cómo funciona</a>
-        <a href="#pro" data-i18n="nav_pro">PRO</a>
+        <a href="funciones.html" data-i18n="nav_features">Funciones</a>
+        <a href="capturas.html" data-i18n="nav_shots">Capturas</a>
+        <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+        <a href="pro.html" data-i18n="nav_pro">PRO</a>
         <a href="docs.html" data-i18n="nav_docs">Docs</a>
         <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
       </nav>
       <div class="nav-right">
         <div class="lang" role="group" aria-label="Idioma">
-          <button type="button" data-lang="es" class="on">ES</button>
-          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="es" class="on" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
         </div>
         <a class="btn btn-primary btn-sm nav-cta" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="nav_cta">Añadir a Chrome</a>
         <button type="button" class="menu-btn" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
@@ -64,17 +66,16 @@
       </div>
     </div>
     <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Móvil">
-      <a href="#capturas" data-i18n="nav_shots">Capturas</a>
-      <a href="#porque" data-i18n="nav_why">Por qué</a>
-      <a href="#como-funciona" data-i18n="nav_how">Cómo funciona</a>
-      <a href="#pro" data-i18n="nav_pro">PRO</a>
-      <a href="docs.html" data-i18n="nav_docs">Docs</a>
-      <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
+        <a href="funciones.html" data-i18n="nav_features">Funciones</a>
+        <a href="capturas.html" data-i18n="nav_shots">Capturas</a>
+        <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+        <a href="pro.html" data-i18n="nav_pro">PRO</a>
+        <a href="docs.html" data-i18n="nav_docs">Docs</a>
+        <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
       <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="nav_cta">Añadir a Chrome</a>
     </nav>
   </header>
-
-  <main>
+  <main id="main">
     <section class="hero shell" id="inicio">
       <div class="hero-copy reveal">
         <h1><span data-i18n="hero_t1">IMPERIUM</span> <em data-i18n="hero_t2">OS</em></h1>
@@ -84,7 +85,7 @@
             <span data-i18n="hero_cta">Añadir a Chrome — Gratis</span>
             <svg><use href="#i-arrow"></use></svg>
           </a>
-          <a class="btn btn-ghost btn-lg" href="#pro" data-i18n="hero_pro">Ver PRO</a>
+          <a class="btn btn-ghost btn-lg" href="pro.html" data-i18n="hero_pro">Ver PRO</a>
         </div>
         <ul class="trust">
           <li><svg><use href="#i-check"></use></svg><span data-i18n="trust_1">Pago único</span></li>
@@ -93,126 +94,13 @@
           <li><svg><use href="#i-check"></use></svg><span data-i18n="trust_4">Reembolso 7 días</span></li>
         </ul>
       </div>
-
-    </section>
-
-    <section class="section shell" id="capturas">
-      <div class="section-head reveal">
-        <span class="kicker" data-i18n="shots_kicker">Capturas reales</span>
-        <h2 data-i18n="shots_title">ASÍ SE VE POR DENTRO.</h2>
-        <p data-i18n="shots_sub">Tres pantallas reales de la extensión en Chrome: Apóstoles de YouTube, White List y Black List.</p>
-      </div>
-      <div class="shots">
-        <figure class="shot reveal">
-          <a href="screenshots/real-apostoles.webp?v=20261225r">
-            <img src="screenshots/real-apostoles.webp?v=20261225r" width="606" height="752" loading="lazy" decoding="async" alt="Extensión Imperium OS mostrando la lista de los Apóstoles de YouTube" data-i18n-alt="shot1_alt">
-          </a>
-          <figcaption><strong data-i18n="shot1_t">Apóstoles de YouTube</strong><span data-i18n="shot1_d">Elige los canales que pueden pasar y séllalos.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-browser-apostoles.webp?v=20261225r">
-            <img src="screenshots/real-browser-apostoles.webp?v=20261225r" width="1600" height="851" loading="lazy" decoding="async" alt="Navegador Chrome en YouTube con la extensión Imperium OS abierta mostrando los Apóstoles" data-i18n-alt="shot10_alt">
-          </a>
-          <figcaption><strong data-i18n="shot10_t">Apóstoles en YouTube</strong><span data-i18n="shot10_d">La lista de canales permitidos junto al navegador real.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-whitelist.webp?v=20261225r">
-            <img src="screenshots/real-whitelist.webp?v=20261225r" width="607" height="750" loading="lazy" decoding="async" alt="Extensión Imperium OS mostrando la White List" data-i18n-alt="shot2_alt">
-          </a>
-          <figcaption><strong data-i18n="shot2_t">White List</strong><span data-i18n="shot2_d">Los sitios que sí forman parte de tu trabajo.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-browser-whitelist.webp?v=20261225r">
-            <img src="screenshots/real-browser-whitelist.webp?v=20261225r" width="1600" height="851" loading="lazy" decoding="async" alt="Navegador Chrome en la Chrome Web Store con la extensión Imperium OS mostrando la White List" data-i18n-alt="shot11_alt">
-          </a>
-          <figcaption><strong data-i18n="shot11_t">White List en Chrome Web Store</strong><span data-i18n="shot11_d">La White List activa mientras navegas por la Chrome Web Store.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-blacklist.webp?v=20261225r">
-            <img src="screenshots/real-blacklist.webp?v=20261225r" width="597" height="583" loading="lazy" decoding="async" alt="Extensión Imperium OS mostrando la Black List" data-i18n-alt="shot3_alt">
-          </a>
-          <figcaption><strong data-i18n="shot3_t">Black List</strong><span data-i18n="shot3_d">Bloquea los dominios que te roban la atención.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-browser-blacklist.webp?v=20261225r">
-            <img src="screenshots/real-browser-blacklist.webp?v=20261225r" width="1600" height="853" loading="lazy" decoding="async" alt="Navegador Chrome en una pestaña nueva con la extensión Imperium OS mostrando la Black List" data-i18n-alt="shot12_alt">
-          </a>
-          <figcaption><strong data-i18n="shot12_t">Black List en una pestaña nueva</strong><span data-i18n="shot12_d">La Black List abierta en una pestaña nueva de Chrome.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-admin.webp?v=20261225r">
-            <img src="screenshots/real-admin.webp?v=20261225r" width="285" height="296" loading="lazy" decoding="async" alt="Menú de la extensión Imperium OS en Chrome con el sello Installed by your administrator" data-i18n-alt="shot13_alt">
-          </a>
-          <figcaption><strong data-i18n="shot13_t">Sello de administrador</strong><span data-i18n="shot13_d">Chrome muestra «Installed by your administrator» y bloquea la desinstalación.</span></figcaption>
-        </figure>
-        <figure class="shot reveal mini">
-          <a href="screenshots/real-incognito.webp?v=20261225r">
-            <img src="screenshots/real-incognito.webp?v=20261225r" width="136" height="82" loading="lazy" decoding="async" alt="Botón Incognito desactivado en Chrome" data-i18n-alt="shot14_alt">
-          </a>
-          <figcaption><strong data-i18n="shot14_t">Modo incógnito bloqueado</strong><span data-i18n="shot14_d">Incógnito queda desactivado para que no puedas saltarte el control.</span></figcaption>
-        </figure>
-        <figure class="shot reveal mini">
-          <a href="screenshots/real-whatsapp.webp?v=20261225r">
-            <img src="screenshots/real-whatsapp.webp?v=20261225r" width="76" height="211" loading="lazy" decoding="async" alt="WhatsApp con la barra lateral vacía, sin chats, canales, comunidades ni estados" data-i18n-alt="shot15_alt">
-          </a>
-          <figcaption><strong data-i18n="shot15_t">WhatsApp sin chats</strong><span data-i18n="shot15_d">Sin chats, canales, comunidades ni estados.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-gmail-clean.webp?v=20261225r">
-            <img src="screenshots/real-gmail-clean.webp?v=20261225r" width="242" height="507" loading="lazy" decoding="async" alt="Barra lateral de Gmail sin contadores de notificaciones ni anuncios" data-i18n-alt="shot16_alt">
-          </a>
-          <figcaption><strong data-i18n="shot16_t">Gmail sin contadores</strong><span data-i18n="shot16_d">Sin anuncios, cupones ni números de notificaciones; Spam a la vista.</span></figcaption>
-        </figure>
-        <figure class="shot reveal strip">
-          <a href="screenshots/real-gmail-tabs.webp?v=20261225r">
-            <img src="screenshots/real-gmail-tabs.webp?v=20261225r" width="976" height="42" loading="lazy" decoding="async" alt="Barra de categorías de Gmail con Primary, Promotions, Social y Updates" data-i18n-alt="shot17_alt">
-          </a>
-          <figcaption><strong data-i18n="shot17_t">Categorías de Gmail</strong><span data-i18n="shot17_d">Promotions, Social y Updates, también bajo control.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-languages.webp?v=20261225r">
-            <img src="screenshots/real-languages.webp?v=20261225r" width="606" height="467" loading="lazy" decoding="async" alt="Extensión Imperium OS en Ajustes mostrando los 20 idiomas disponibles" data-i18n-alt="shot4_alt">
-          </a>
-          <figcaption><strong data-i18n="shot4_t">Idiomas</strong><span data-i18n="shot4_d">Veinte idiomas para toda la extensión, desde Ajustes.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-apis.webp?v=20261225r">
-            <img src="screenshots/real-apis.webp?v=20261225r" width="606" height="272" loading="lazy" decoding="async" alt="Ajustes de Imperium OS con las claves API de YouTube y Google" data-i18n-alt="shot5_alt">
-          </a>
-          <figcaption><strong data-i18n="shot5_t">APIs propias</strong><span data-i18n="shot5_d">Conecta tus claves de YouTube y Google Search.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-tabs.webp?v=20261225r">
-            <img src="screenshots/real-tabs.webp?v=20261225r" width="611" height="150" loading="lazy" decoding="async" alt="Ajuste de Imperium OS para limitar la cantidad máxima de pestañas" data-i18n-alt="shot6_alt">
-          </a>
-          <figcaption><strong data-i18n="shot6_t">Límite de pestañas</strong><span data-i18n="shot6_d">Fija cuántas pestañas puedes abrir; cierra la más antigua.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-antidopamine.webp?v=20261225r">
-            <img src="screenshots/real-antidopamine.webp?v=20261225r" width="605" height="265" loading="lazy" decoding="async" alt="Ajuste del filtro antidopamina de Imperium OS con los modos ONYX, ASH y ABYSSAL" data-i18n-alt="shot7_alt">
-          </a>
-          <figcaption><strong data-i18n="shot7_t">Filtro antidopamina</strong><span data-i18n="shot7_d">Modos ONYX, ASH y ABYSSAL para bajar el ruido visual.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-uninstall.webp?v=20261225r">
-            <img src="screenshots/real-uninstall.webp?v=20261225r" width="605" height="200" loading="lazy" decoding="async" alt="Ajuste PRO de Imperium OS para bloquear la desinstalación con la guarda activa" data-i18n-alt="shot8_alt">
-          </a>
-          <figcaption><strong data-i18n="shot8_t">Bloqueo de desinstalación</strong><span data-i18n="shot8_d">Guarda activa: impide desinstalar la extensión durante el tiempo elegido.</span></figcaption>
-        </figure>
-        <figure class="shot reveal">
-          <a href="screenshots/real-backup.webp?v=20261225r">
-            <img src="screenshots/real-backup.webp?v=20261225r" width="607" height="296" loading="lazy" decoding="async" alt="Ajuste de copia de seguridad de Imperium OS con Export Data e Import Data" data-i18n-alt="shot9_alt">
-          </a>
-          <figcaption><strong data-i18n="shot9_t">Importar y exportar</strong><span data-i18n="shot9_d">Guarda o mueve tus listas, claves y ajustes en un archivo.</span></figcaption>
-        </figure>
-      </div>
     </section>
 
     <section class="section shell" id="porque">
       <div class="section-head reveal">
         <span class="kicker" data-i18n="why_kicker">Por qué Imperium OS</span>
         <h2 data-i18n="why_title">NO ES OTRA EXTENSIÓN. ES TU SALA DE CONTROL.</h2>
-        <p data-i18n="why_sub">Bloqueadores comunes desaparecen con dos clics. Imperium OS combina reglas, límites y enfoque en un solo sistema difícil de saltar cuando más lo necesitas.</p>
+        <p data-i18n="why_sub">Los bloqueadores comunes desaparecen con dos clics. Imperium OS combina reglas, límites y enfoque en un solo sistema difícil de saltar cuando más lo necesitas.</p>
       </div>
       <div class="grid features">
         <article class="card reveal">
@@ -233,10 +121,99 @@
       </div>
     </section>
 
+    <section class="section shell" id="funciones">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="home_feat_kicker">Funciones clave</span>
+        <h2 data-i18n="home_feat_title">SEIS HERRAMIENTAS. UN SOLO CONTROL.</h2>
+        <p data-i18n="home_feat_sub">Resumen rápido. Cada función tiene su propia página con todos los detalles.</p>
+      </div>
+      <div class="grid features">
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-list"></use></svg></span>
+          <h3 data-i18n="feat1_t">White List</h3>
+          <p data-i18n="feat1_d">Tú decides qué sitios pueden pasar. Añade un dominio, un nombre o una URL y el resto queda fuera del filtro.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-x"></use></svg></span>
+          <h3 data-i18n="feat2_t">Black List</h3>
+          <p data-i18n="feat2_d">Bloquea los dominios que te roban la atención antes de que te des cuenta.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-play"></use></svg></span>
+          <h3 data-i18n="feat3_t">Apóstoles de YouTube</h3>
+          <p data-i18n="feat3_d">YouTube solo muestra los canales que tú autorizas. Elige tus Apóstoles y séllalos.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-eye"></use></svg></span>
+          <h3 data-i18n="feat5_t">Filtro antidopamina</h3>
+          <p data-i18n="feat5_d">Baja el ruido visual de las páginas con tres modos: ONYX, ASH y ABYSSAL.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-tabs"></use></svg></span>
+          <h3 data-i18n="feat6_t">Límite de pestañas</h3>
+          <p data-i18n="feat6_d">Decide cuántas pestañas puedes abrir a la vez. Imperium OS cierra la más antigua.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card-icon"><svg><use href="#i-lock"></use></svg></span>
+          <h3 data-i18n="feat7_t">Protección contra desinstalación</h3>
+          <p data-i18n="feat7_d">Cuando el compromiso importa, la extensión se queda donde tiene que estar.</p>
+        </article>
+      </div>
+      <div class="section-foot reveal"><a class="more" href="funciones.html" data-i18n="more_features">Ver todas las funciones →</a></div>
+    </section>
+
+    <section class="section shell" id="capturas">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="shots_kicker">Capturas reales</span>
+        <h2 data-i18n="shots_title">ASÍ SE VE POR DENTRO.</h2>
+        <p data-i18n="home_shots_sub">Una muestra real. La galería completa tiene 17 capturas.</p>
+      </div>
+      <div class="shots">
+        <figure class="shot reveal">
+          <a href="screenshots/real-apostoles.webp?v=20261225s">
+            <img src="screenshots/real-apostoles.webp?v=20261225s" width="606" height="752" loading="lazy" decoding="async" alt="Extensión Imperium OS mostrando la lista de los Apóstoles de YouTube" data-i18n-alt="shot1_alt">
+          </a>
+          <figcaption><strong data-i18n="shot1_t">Apóstoles de YouTube</strong><span data-i18n="shot1_d">Elige los canales que pueden pasar y séllalos.</span></figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <a href="screenshots/real-browser-apostoles.webp?v=20261225s">
+            <img src="screenshots/real-browser-apostoles.webp?v=20261225s" width="1600" height="851" loading="lazy" decoding="async" alt="Navegador Chrome en YouTube con la extensión Imperium OS abierta mostrando los Apóstoles" data-i18n-alt="shot10_alt">
+          </a>
+          <figcaption><strong data-i18n="shot10_t">Apóstoles en YouTube</strong><span data-i18n="shot10_d">La lista de canales permitidos junto al navegador real.</span></figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <a href="screenshots/real-whitelist.webp?v=20261225s">
+            <img src="screenshots/real-whitelist.webp?v=20261225s" width="607" height="750" loading="lazy" decoding="async" alt="Extensión Imperium OS mostrando la White List" data-i18n-alt="shot2_alt">
+          </a>
+          <figcaption><strong data-i18n="shot2_t">White List</strong><span data-i18n="shot2_d">Los sitios que sí forman parte de tu trabajo.</span></figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <a href="screenshots/real-blacklist.webp?v=20261225s">
+            <img src="screenshots/real-blacklist.webp?v=20261225s" width="597" height="583" loading="lazy" decoding="async" alt="Extensión Imperium OS mostrando la Black List" data-i18n-alt="shot3_alt">
+          </a>
+          <figcaption><strong data-i18n="shot3_t">Black List</strong><span data-i18n="shot3_d">Bloquea los dominios que te roban la atención.</span></figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <a href="screenshots/real-antidopamine.webp?v=20261225s">
+            <img src="screenshots/real-antidopamine.webp?v=20261225s" width="605" height="265" loading="lazy" decoding="async" alt="Ajuste del filtro antidopamina de Imperium OS con los modos ONYX, ASH y ABYSSAL" data-i18n-alt="shot7_alt">
+          </a>
+          <figcaption><strong data-i18n="shot7_t">Filtro antidopamina</strong><span data-i18n="shot7_d">Modos ONYX, ASH y ABYSSAL para bajar el ruido visual.</span></figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <a href="screenshots/real-admin.webp?v=20261225s">
+            <img src="screenshots/real-admin.webp?v=20261225s" width="285" height="296" loading="lazy" decoding="async" alt="Menú de la extensión Imperium OS en Chrome con el sello Installed by your administrator" data-i18n-alt="shot13_alt">
+          </a>
+          <figcaption><strong data-i18n="shot13_t">Sello de administrador</strong><span data-i18n="shot13_d">Chrome muestra «Installed by your administrator» y bloquea la desinstalación.</span></figcaption>
+        </figure>
+      </div>
+      <div class="section-foot reveal"><a class="more" href="capturas.html" data-i18n="more_shots">Ver las 17 capturas →</a></div>
+    </section>
+
     <section class="section shell" id="como-funciona">
       <div class="section-head reveal">
         <span class="kicker" data-i18n="how_kicker">Tres pasos</span>
         <h2 data-i18n="how_title">DEL CAOS AL CONTROL EN UN MINUTO.</h2>
+        <p data-i18n="home_how_sub">Tres pasos y tu navegador empieza a trabajar para ti.</p>
       </div>
       <div class="steps">
         <div class="step reveal">
@@ -255,6 +232,7 @@
           <p data-i18n="step3_d">Enciende el filtro, sella tu lista y deja que Imperium OS mantenga tu navegador trabajando para ti.</p>
         </div>
       </div>
+      <div class="section-foot reveal"><a class="more" href="como-funciona.html" data-i18n="more_how">Ver la guía completa →</a></div>
     </section>
 
     <section class="section shell" id="idiomas">
@@ -267,7 +245,6 @@
         <span>Español</span><span>English</span><span>Português</span><span>Deutsch</span><span>Français</span><span>Русский</span><span>中文</span><span>日本語</span><span>한국어</span><span>Italiano</span><span>العربية</span><span>Polski</span><span>Türkçe</span><span>हिन्दी</span><span>Tiếng Việt</span><span>Bahasa Indonesia</span><span>বাংলা</span><span>اردو</span><span>فارسی</span><span>ไทย</span>
       </div>
     </section>
-
     <section class="section shell" id="pro">
       <div class="section-head center reveal">
         <span class="kicker" data-i18n="pro_kicker">Precios</span>
@@ -317,6 +294,7 @@
         <span><svg><use href="#i-check"></use></svg><span data-i18n="pricing_n3">Reembolso total en 7 días</span></span>
         <span><svg><use href="#i-check"></use></svg><span data-i18n="pricing_n4">20 idiomas en la extensión</span></span>
       </div>
+      <div class="section-foot reveal"><a class="more" href="pro.html" data-i18n="more_pro">Comparar FREE y PRO →</a></div>
     </section>
 
     <section class="section shell" id="faq">
@@ -335,7 +313,7 @@
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq3_q">¿Cómo activo mi clave PRO?</span><span class="faq-ic">+</span></button>
-          <div class="faq-a"><p data-i18n="faq3_a">Abre la extensión → Ajustes → Licencia → “Ya tengo una clave” → pega tu clave → Activar. El indicador cambia a PRO al instante.</p></div>
+          <div class="faq-a"><p data-i18n="faq3_a">Abre la extensión → Ajustes → Licencia → «Ya tengo una clave» → pega tu clave → Activar. El indicador cambia a PRO al instante.</p></div>
         </div>
         <div class="faq-item">
           <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="faq4_q">¿Qué pasa si desinstalo la extensión o cambio de equipo?</span><span class="faq-ic">+</span></button>
@@ -368,39 +346,6 @@
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner shell">
-      <div>
-        <a class="brand" href="#inicio"><img src="icon512.png" width="28" height="28" alt="" loading="lazy"><span>IMPERIUM<b>OS</b></span></a>
-        <p data-i18n="footer_tagline">Produce. Aprende. Domina.</p>
-      </div>
-      <div class="footer-cols">
-        <div>
-          <span class="footer-title" data-i18n="footer_product">Producto</span>
-          <a href="#capturas" data-i18n="nav_shots">Capturas</a>
-          <a href="#pro" data-i18n="nav_pro">PRO</a>
-          <a href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">Chrome Web Store</a>
-        </div>
-        <div>
-          <span class="footer-title" data-i18n="footer_resources">Recursos</span>
-          <a href="docs.html" data-i18n="nav_docs">Docs</a>
-          <a href="script.html" data-i18n="footer_install">Instalación avanzada</a>
-          <a href="#faq" data-i18n="footer_faq">FAQ</a>
-        </div>
-        <div>
-          <span class="footer-title" data-i18n="footer_legal">Legal</span>
-          <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
-          <a href="#faq" data-i18n="footer_refund">Reembolso</a>
-          <a href="#inicio" data-i18n="footer_back">Volver arriba ↑</a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom shell">
-      <span>IMPERIUM OS © 2026</span><span data-i18n="footer_made">Hecho para el trabajo profundo.</span>
-    </div>
-  </footer>
-  <a class="back-top" id="back-top" href="#inicio" aria-label="Volver arriba">↑</a>
-
   <div class="modal" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar"><svg><use href="#i-x"></use></svg></button>
@@ -420,8 +365,42 @@
     <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Siguiente">→</button>
     <span class="lightbox-count" id="lightbox-count" aria-live="polite"></span>
   </div>
+  <footer class="footer">
+    <div class="footer-inner shell">
+      <div>
+        <a class="brand" href="index.html"><img src="icon512.png" width="28" height="28" alt="" loading="lazy"><span>IMPERIUM<b>OS</b></span></a>
+        <p data-i18n="footer_tagline">Produce. Aprende. Domina.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <span class="footer-title" data-i18n="footer_product">Producto</span>
+          <a href="funciones.html" data-i18n="nav_features">Funciones</a>
+          <a href="capturas.html" data-i18n="nav_shots">Capturas</a>
+          <a href="pro.html" data-i18n="nav_pro">PRO</a>
+          <a href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">Chrome Web Store</a>
+        </div>
+        <div>
+          <span class="footer-title" data-i18n="footer_resources">Recursos</span>
+          <a href="docs.html" data-i18n="nav_docs">Docs</a>
+          <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+          <a href="script.html" data-i18n="footer_install">Instalación avanzada</a>
+          <a href="pro.html#faq" data-i18n="footer_faq">FAQ</a>
+        </div>
+        <div>
+          <span class="footer-title" data-i18n="footer_legal">Legal</span>
+          <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
+          <a href="pro.html#faq" data-i18n="footer_refund">Reembolso</a>
+          <a href="#main" data-i18n="footer_back">Volver arriba ↑</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom shell">
+      <span>IMPERIUM OS © 2026</span><span data-i18n="footer_made">Hecho para el trabajo profundo.</span><span data-i18n="translate_hint">¿Otro idioma? Usa el traductor de tu navegador.</span>
+    </div>
+  </footer>
+  <a class="back-top" id="back-top" href="#main" aria-label="Volver arriba">↑</a>
 
-  <script src="site-i18n.js?v=20261225r"></script>
-  <script src="site.js?v=20261225r"></script>
+  <script src="site-i18n.js?v=20261225s"></script>
+  <script src="site.js?v=20261225s"></script>
 </body>
 </html>

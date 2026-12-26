@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050a13">
+  <meta name="description" content="Imperium OS PRO: pago único de 9.99 USD, licencia de por vida, actualizaciones y reembolso de 7 días. Compara FREE y PRO." data-i18n-content="desc_pro">
+  <meta property="og:title" content="PRO — Imperium OS">
+  <meta property="og:description" content="Imperium OS PRO: pago único de 9.99 USD, licencia de por vida, actualizaciones y reembolso de 7 días. Compara FREE y PRO.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sebastiangarciamamani0902-cmyk.github.io/Imperium-OS/pro.html">
+  <meta property="og:image" content="https://sebastiangarciamamani0902-cmyk.github.io/Imperium-OS/icon512.png">
+  <link rel="icon" href="icon512.png">
+  <link rel="apple-touch-icon" href="icon512.png">
+  <title data-i18n="title_pro">PRO — Imperium OS</title>
+  <link rel="stylesheet" href="style.css?v=20261225s">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-tabs" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="11" rx="2"/><path d="M8 4h10a3 3 0 0 1 3 3v8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V8a3.5 3.5 0 0 1 7 0v2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 7.9 7.5 9.5 4.3-1.6 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 19h14"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 7-7 2 2-2 2 2 2-3 3-2-2-2 2"/></symbol>
+  </svg>
+
+  <div class="bg" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="bg-glow g3"></div>
+    <canvas class="bg-canvas" id="bg-canvas" aria-hidden="true"></canvas>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav-inner shell">
+      <a class="brand" href="index.html" aria-label="Imperium OS">
+        <img src="icon512.png" width="30" height="30" alt="" decoding="async">
+        <span>IMPERIUM<b>OS</b></span>
+      </a>
+      <nav class="nav-links" aria-label="Principal">
+        <a href="funciones.html" data-i18n="nav_features">Funciones</a>
+        <a href="capturas.html" data-i18n="nav_shots">Capturas</a>
+        <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+        <a href="pro.html" data-i18n="nav_pro">PRO</a>
+        <a href="docs.html" data-i18n="nav_docs">Docs</a>
+        <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
+      </nav>
+      <div class="nav-right">
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" data-lang="es" class="on" aria-pressed="true">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a class="btn btn-primary btn-sm nav-cta" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="nav_cta">Añadir a Chrome</a>
+        <button type="button" class="menu-btn" id="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-menu" id="mobile-menu" hidden aria-label="Móvil">
+        <a href="funciones.html" data-i18n="nav_features">Funciones</a>
+        <a href="capturas.html" data-i18n="nav_shots">Capturas</a>
+        <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+        <a href="pro.html" data-i18n="nav_pro">PRO</a>
+        <a href="docs.html" data-i18n="nav_docs">Docs</a>
+        <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
+      <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="nav_cta">Añadir a Chrome</a>
+    </nav>
+  </header>
+  <main id="main">
+    <header class="page-head shell">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="pro_kicker">Precios</span>
+        <h1 data-i18n="pro_title">GRATIS PARA EMPEZAR. PRO PARA SIEMPRE.</h1>
+        <p class="lead" data-i18n="pro_sub">Sin suscripciones ni renovaciones ocultas. Paga una vez y conserva Imperium OS PRO con actualizaciones incluidas.</p>
+      </div>
+    </header>
+
+    <section class="section shell" id="precios">
+      <div class="pricing">
+        <article class="price-card reveal">
+          <span class="plan" data-i18n="price_free_plan">FREE</span>
+          <p class="plan-for" data-i18n="price_free_for">Empieza a tomar el control</p>
+          <div class="price"><span>$</span><strong>0</strong><small data-i18n="price_free_period">para siempre</small></div>
+          <ul class="check-list">
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f1">Hasta 3 Apóstoles de YouTube</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f2">Black List: hasta 10 sitios · 1 día</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f3">Sello de YouTube: 1 día</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f4">White List y bloqueo por nichos</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f5">Exportar copia de seguridad</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_free_f6">Interfaz en 20 idiomas</span></li>
+          </ul>
+          <a class="btn btn-outline btn-full" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="price_free_cta">Añadir a Chrome</a>
+        </article>
+        <article class="price-card pro reveal">
+          <span class="plan" data-i18n="price_pro_plan">PRO</span>
+          <p class="plan-for" data-i18n="price_pro_for">La sala de control completa</p>
+          <div class="price"><span>$</span><strong>9.99</strong><small data-i18n="price_pro_period">USD · pago único</small></div>
+          <p class="price-note" data-i18n="price_pro_note">Licencia de por vida · Actualizaciones incluidas · Reembolso total 7 días</p>
+          <ul class="check-list">
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f1">Hasta 10 Apóstoles de YouTube</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f2">Black List ilimitada · hasta 30 días</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f3">Sello de YouTube: hasta 30 días</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f4">Filtro antidopamina + candado</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f5">Límite de pestañas</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f6">Importar copia de seguridad</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f7">Claves API propias (YouTube y Google)</span></li>
+            <li><svg><use href="#i-check"></use></svg><span data-i18n="price_pro_f8">Protección contra desinstalación</span></li>
+          </ul>
+          <button type="button" class="btn btn-buy btn-full" data-checkout>
+            <span data-i18n="price_pro_cta">Comprar Imperium OS PRO</span>
+            <svg><use href="#i-arrow"></use></svg>
+          </button>
+          <p class="price-foot" data-i18n="price_pro_foot">Un pago. Tu clave. Tu licencia.</p>
+        </article>
+      </div>
+      <div class="pricing-note reveal">
+        <span><svg><use href="#i-shield"></use></svg><span data-i18n="pricing_n1">Pago seguro</span></span>
+        <span><svg><use href="#i-lock"></use></svg><span data-i18n="pricing_n2">1 activación por clave</span></span>
+        <span><svg><use href="#i-check"></use></svg><span data-i18n="pricing_n3">Reembolso total en 7 días</span></span>
+        <span><svg><use href="#i-check"></use></svg><span data-i18n="pricing_n4">20 idiomas en la extensión</span></span>
+      </div>
+    </section>
+
+    <section class="section shell" id="comparar">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="compare_kicker">Comparativa</span>
+        <h2 data-i18n="compare_title">FREE Y PRO, LADO A LADO.</h2>
+        <p data-i18n="compare_sub">Lo que incluye cada plan, sin letra pequeña.</p>
+      </div>
+      <div class="table-wrap reveal">
+        <table class="compare">
+          <thead>
+            <tr><th data-i18n="compare_feat">Función</th><th data-i18n="compare_free">FREE</th><th data-i18n="compare_pro">PRO</th></tr>
+          </thead>
+          <tbody>
+            <tr><td data-i18n="compare_r1_n">Apóstoles de YouTube</td><td data-i18n="compare_r1_f">3</td><td data-i18n="compare_r1_p">10</td></tr>
+            <tr><td data-i18n="compare_r2_n">Black List</td><td data-i18n="compare_r2_f">10 sitios · 1 día</td><td data-i18n="compare_r2_p">Ilimitada · 30 días</td></tr>
+            <tr><td data-i18n="compare_r3_n">Sello de YouTube</td><td data-i18n="compare_r3_f">1 día</td><td data-i18n="compare_r3_p">Hasta 30 días</td></tr>
+            <tr><td data-i18n="compare_r4_n">White List y bloqueo por nichos</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+            <tr><td data-i18n="compare_r5_n">Filtro antidopamina + candado</td><td class="no">—</td><td class="ok">✓</td></tr>
+            <tr><td data-i18n="compare_r6_n">Límite de pestañas</td><td class="no">—</td><td class="ok">✓</td></tr>
+            <tr><td data-i18n="compare_r7_n">Exportar copia de seguridad</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+            <tr><td data-i18n="compare_r8_n">Importar copia de seguridad</td><td class="no">—</td><td class="ok">✓</td></tr>
+            <tr><td data-i18n="compare_r9_n">Claves API propias</td><td class="no">—</td><td class="ok">✓</td></tr>
+            <tr><td data-i18n="compare_r10_n">Protección contra desinstalación</td><td class="no">—</td><td class="ok">✓</td></tr>
+            <tr><td data-i18n="compare_r11_n">Interfaz en 20 idiomas</td><td class="ok">✓</td><td class="ok">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="copy-hint reveal" data-i18n="compare_note">Los límites FREE y PRO indicados corresponden a la versión actual de la extensión.</p>
+    </section>
+    <section class="section shell" id="activar">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="how_pro_kicker">Licencia PRO</span>
+        <h2 data-i18n="how_pro_title">COMPRAR, RECIBIR, ACTIVAR.</h2>
+        <p data-i18n="how_pro_sub">Una licencia de por vida, una activación por clave y actualizaciones incluidas.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <span class="step-num">01</span>
+          <h3 data-i18n="how_p1_t">Compra una licencia</h3>
+          <p data-i18n="how_p1_d">El pago de PRO se está conectando en esta página. Cuando esté activo verás el botón de compra en la página PRO.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">02</span>
+          <h3 data-i18n="how_p2_t">Recibe tu clave</h3>
+          <p data-i18n="how_p2_d">Recibirás una clave personal por correo tras la compra. Guárdala: la necesitarás para activar PRO y para reinstalar.</p>
+        </div>
+        <div class="step reveal">
+          <span class="step-num">03</span>
+          <h3 data-i18n="how_p3_t">Actívala en la extensión</h3>
+          <p data-i18n="how_p3_d">Abre la extensión → Ajustes → Licencia → «Ya tengo una clave» → pega la clave → Activar. El indicador cambia a PRO al instante.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section shell" id="faq">
+      <div class="section-head reveal">
+        <span class="kicker" data-i18n="pfaq_kicker">Licencia y pagos</span>
+        <h2 data-i18n="pfaq_title">DUDAS SOBRE PRO.</h2>
+      </div>
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="pfaq1_q">¿Qué incluye PRO que no tiene FREE?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="pfaq1_a">PRO amplía los límites de Apóstoles y Black List, alarga los sellos hasta 30 días y añade filtro antidopamina con candado, límite de pestañas, importar copias, claves API propias y protección contra desinstalación.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="pfaq2_q">¿PRO es una suscripción?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="pfaq2_a">No. PRO es un pago único de 9.99 USD. Tu licencia es de por vida e incluye actualizaciones de Imperium OS.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="pfaq3_q">¿Cómo activo mi clave?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="pfaq3_a">Abre la extensión → Ajustes → Licencia → «Ya tengo una clave» → pega tu clave → Activar. El indicador cambia a PRO al instante.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="pfaq4_q">¿Puedo reinstalar o cambiar de equipo?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="pfaq4_a">Sí. La licencia no queda atada a una sola instalación: reinstala la extensión y vuelve a pegar tu clave. Cada clave admite una activación; si tienes un problema, contacta con soporte con tu recibo.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="pfaq5_q">¿Hay reembolso?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="pfaq5_a">Sí. Tienes un reembolso total durante los primeros 7 días desde la compra.</p></div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q" aria-expanded="false"><span data-i18n="pfaq6_q">¿El botón de compra ya funciona?</span><span class="faq-ic">+</span></button>
+          <div class="faq-a"><p data-i18n="pfaq6_a">El checkout todavía se está conectando. Puedes instalar y usar la versión FREE ahora; el pago de PRO se activará muy pronto desde esta misma página.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section shell" id="empezar">
+      <div class="cta-panel reveal">
+        <span class="kicker" data-i18n="cta_kicker">Tu turno</span>
+        <h2><span data-i18n="cta_t1">TU ATENCIÓN</span><br><span data-i18n="cta_t2">ES EL PRODUCTO.</span><br><em data-i18n="cta_t3">RECUPÉRALA.</em></h2>
+        <p data-i18n="cta_sub">Instala Imperium OS gratis o desbloquea todo para siempre con un solo pago.</p>
+        <div class="cta-row center">
+          <a class="btn btn-primary btn-lg" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">
+            <span data-i18n="cta_cta">Añadir a Chrome — Gratis</span><svg><use href="#i-arrow"></use></svg>
+          </a>
+          <button type="button" class="btn btn-buy btn-lg" data-checkout data-i18n="cta_pro">Obtener PRO · $9.99</button>
+        </div>
+        <p class="cta-note" data-i18n="cta_note">Pago único · Licencia de por vida · Reembolso 7 días</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="checkout-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar"><svg><use href="#i-x"></use></svg></button>
+      <h3 id="modal-title" data-i18n="modal_title">El checkout se está conectando.</h3>
+      <p data-i18n="modal_body">El pago de PRO abrirá muy pronto. La extensión ya es gratis: instálala ahora y tu licencia estará lista cuando tú quieras.</p>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer" data-i18n="modal_cta">Añadir a Chrome — Gratis</a>
+        <button type="button" class="btn btn-ghost" id="modal-dismiss" data-i18n="modal_dismiss">Quizá más tarde</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="footer-inner shell">
+      <div>
+        <a class="brand" href="index.html"><img src="icon512.png" width="28" height="28" alt="" loading="lazy"><span>IMPERIUM<b>OS</b></span></a>
+        <p data-i18n="footer_tagline">Produce. Aprende. Domina.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <span class="footer-title" data-i18n="footer_product">Producto</span>
+          <a href="funciones.html" data-i18n="nav_features">Funciones</a>
+          <a href="capturas.html" data-i18n="nav_shots">Capturas</a>
+          <a href="pro.html" data-i18n="nav_pro">PRO</a>
+          <a href="https://chromewebstore.google.com/detail/ajilohlkmkjipipjagpnokhinhbjfkfb" target="_blank" rel="noreferrer">Chrome Web Store</a>
+        </div>
+        <div>
+          <span class="footer-title" data-i18n="footer_resources">Recursos</span>
+          <a href="docs.html" data-i18n="nav_docs">Docs</a>
+          <a href="como-funciona.html" data-i18n="nav_how">Cómo funciona</a>
+          <a href="script.html" data-i18n="footer_install">Instalación avanzada</a>
+          <a href="pro.html#faq" data-i18n="footer_faq">FAQ</a>
+        </div>
+        <div>
+          <span class="footer-title" data-i18n="footer_legal">Legal</span>
+          <a href="privacy.html" data-i18n="nav_privacy">Privacidad</a>
+          <a href="pro.html#faq" data-i18n="footer_refund">Reembolso</a>
+          <a href="#main" data-i18n="footer_back">Volver arriba ↑</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom shell">
+      <span>IMPERIUM OS © 2026</span><span data-i18n="footer_made">Hecho para el trabajo profundo.</span><span data-i18n="translate_hint">¿Otro idioma? Usa el traductor de tu navegador.</span>
+    </div>
+  </footer>
+  <a class="back-top" id="back-top" href="#main" aria-label="Volver arriba">↑</a>
+
+  <script src="site-i18n.js?v=20261225s"></script>
+  <script src="site.js?v=20261225s"></script>
+</body>
+</html>
