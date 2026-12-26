@@ -95,6 +95,9 @@ ok('particles pause when tab hidden', /visibilitychange/.test(js) && /document\.
 ok('particles respect reduced motion', /reduceMotion/.test(js) && /prefers-reduced-motion/.test(css));
 ok('particles capped at 30 fps', /1000\s*\/\s*30/.test(js));
 ok('particle canvas layer styled', /\.bg-canvas\{/.test(css));
+ok('background grid covers full viewport', /\.bg-grid\{[^}]*position:absolute;inset:0/.test(css) && !/\.bg-grid\{[^}]*mask-image/.test(css) && !/\.bg-grid::after/.test(css));
+ok('background fixed with blue left glow + orange glows', /\.bg\{[^}]*position:fixed/.test(css) && /\.bg-glow\.g2\{[^}]*left:-?\d+px[^}]*#2b8cff/.test(css) && /\.bg-glow\.g3\{[^}]*#ffaa00/.test(css));
+ok('particles use blue and orange palette', /amber \? rnd\(22, 40\) :/.test(js) && /rnd\(196, 222\)/.test(js) && /p\.hue < 60/.test(js));
 ok('no external Google Fonts anywhere', !/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(PAGES.map((p) => html[p]).join('\n') + css + scriptPage));
 ok('checkout URL central', /var CHECKOUT_URL\s*=\s*['"]/.test(js));
 

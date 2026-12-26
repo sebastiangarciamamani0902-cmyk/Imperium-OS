@@ -248,15 +248,15 @@
     function make(x, y) {
       var t = Math.random();
       var tier = t > 0.9 ? 2 : (t > 0.68 ? 1 : 0);
-      var amber = Math.random() < (tier === 2 ? 0.16 : 0.07);
+      var amber = Math.random() < (tier === 2 ? 0.42 : 0.26);
       return {
         x: x, y: y,
         v: rnd(0.08, 0.78),
         dx: rnd(-0.09, 0.09),
         ch: GL[Math.floor(Math.random() * GL.length)],
         size: tier === 2 ? 16 : (tier === 1 ? 12 : 8),
-        op: tier === 2 ? rnd(0.5, 0.95) : (tier === 1 ? rnd(0.15, 0.35) : rnd(0.05, 0.12)),
-        hue: amber ? rnd(34, 46) : (tier === 2 ? rnd(142, 178) : rnd(160, 200)),
+        op: tier === 2 ? rnd(0.42, 0.82) : (tier === 1 ? rnd(0.16, 0.36) : rnd(0.06, 0.13)),
+        hue: amber ? rnd(22, 40) : (tier === 2 ? rnd(196, 222) : rnd(198, 224)),
         bright: tier === 2
       };
     }
@@ -289,13 +289,13 @@
         if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
         ctx.font = p.size + 'px "Share Tech Mono",monospace';
         if (p.bright) {
-          ctx.shadowColor = 'hsla(' + p.hue + ',100%,62%,.55)';
-          ctx.shadowBlur = 13;
-          ctx.fillStyle = 'hsla(' + p.hue + ',100%,64%,' + p.op + ')';
+          ctx.shadowColor = 'hsla(' + p.hue + ',100%,62%,.5)';
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = 'hsla(' + p.hue + ',100%,' + (p.hue < 60 ? 62 : 68) + '%,' + p.op + ')';
           ctx.fillText(p.ch, p.x, p.y);
           ctx.shadowBlur = 0;
         } else {
-          ctx.fillStyle = 'hsla(' + p.hue + ',100%,' + (p.size === 12 ? 48 : 40) + '%,' + p.op + ')';
+          ctx.fillStyle = 'hsla(' + p.hue + ',100%,' + (p.size === 12 ? 52 : 46) + '%,' + p.op + ')';
           ctx.fillText(p.ch, p.x, p.y);
         }
       }
