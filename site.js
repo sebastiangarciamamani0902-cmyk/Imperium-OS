@@ -241,7 +241,6 @@
     if (!canvas) return;
     var ctx = canvas.getContext && canvas.getContext('2d');
     if (!ctx) return;
-    var GL = '0101011010';
     var w = 0, h = 0, pts = [], raf = 0, last = 0, lastDraw = 0;
     var STEP = 1000 / 30;
     function rnd(a, b) { return a + Math.random() * (b - a); }
@@ -251,11 +250,10 @@
       var amber = Math.random() < (tier === 2 ? 0.5 : 0.32);
       return {
         x: x, y: y,
-        v: rnd(0.1, 0.86),
-        dx: rnd(-0.09, 0.09),
-        ch: GL[Math.floor(Math.random() * GL.length)],
-        size: tier === 2 ? 18 : (tier === 1 ? 13 : 9),
-        op: tier === 2 ? rnd(0.62, 0.96) : (tier === 1 ? rnd(0.32, 0.56) : rnd(0.16, 0.32)),
+        v: rnd(0.12, 0.9),
+        dx: rnd(-0.11, 0.11),
+        r: tier === 2 ? rnd(2.8, 4.2) : (tier === 1 ? rnd(1.8, 2.6) : rnd(1.1, 1.8)),
+        op: tier === 2 ? rnd(0.85, 1) : (tier === 1 ? rnd(0.55, 0.78) : rnd(0.3, 0.48)),
         hue: amber ? rnd(22, 40) : (tier === 2 ? rnd(196, 222) : rnd(198, 224)),
         bright: tier === 2
       };
@@ -281,31 +279,26 @@
         ctx.clearRect(0, 0, w, h);
       } else {
         ctx.globalCompositeOperation = 'destination-out';
-        ctx.fillStyle = 'rgba(0,0,0,0.08)';
+        ctx.fillStyle = 'rgba(0,0,0,0.12)';
         ctx.fillRect(0, 0, w, h);
-        ctx.globalCompositeOperation = 'source-over';
       }
-      ctx.textBaseline = 'top';
+      ctx.globalCompositeOperation = 'lighter';
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
         if (!still) {
           p.y -= p.v * dt * 60;
           p.x += p.dx * dt * 60;
-          if (p.y < -18) { p.y = h + 6; p.x = Math.random() * w; p.ch = GL[Math.floor(Math.random() * GL.length)]; }
-          if (p.x < -10) p.x = w + 10; else if (p.x > w + 10) p.x = -10;
+          if (p.y < -24) { p.y = h + 12; p.x = Math.random() * w; }
+          if (p.x < -16) p.x = w + 12; else if (p.x > w + 16) p.x = -12;
         }
-        ctx.font = p.size + 'px "Share Tech Mono",monospace';
-        if (p.bright) {
-          ctx.shadowColor = 'hsla(' + p.hue + ',100%,62%,.55)';
-          ctx.shadowBlur = 9;
-          ctx.fillStyle = 'hsla(' + p.hue + ',100%,' + (p.hue < 60 ? 66 : 72) + '%,' + p.op + ')';
-          ctx.fillText(p.ch, p.x, p.y);
-          ctx.shadowBlur = 0;
-        } else {
-          ctx.fillStyle = 'hsla(' + p.hue + ',100%,' + (p.size === 13 ? 60 : 54) + '%,' + p.op + ')';
-          ctx.fillText(p.ch, p.x, p.y);
-        }
+        ctx.shadowColor = 'hsla(' + p.hue + ',100%,62%,.9)';
+        ctx.shadowBlur = p.bright ? 22 : (p.r > 2 ? 14 : 8);
+        ctx.fillStyle = 'hsla(' + p.hue + ',100%,' + (p.hue < 60 ? 64 : 68) + '%,' + p.op + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
       }
+      ctx.shadowBlur = 0;
     }
     function start() {
       if (reduceMotion) { frame(performance.now(), true); return; }
