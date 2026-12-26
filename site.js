@@ -252,7 +252,7 @@
         x: x, y: y,
         v: rnd(0.12, 0.9),
         dx: rnd(-0.11, 0.11),
-        r: tier === 2 ? rnd(2.8, 4.2) : (tier === 1 ? rnd(1.8, 2.6) : rnd(1.1, 1.8)),
+        r: tier === 2 ? rnd(2.2, 3.2) : (tier === 1 ? rnd(1.4, 2.1) : rnd(0.9, 1.4)),
         op: tier === 2 ? rnd(0.85, 1) : (tier === 1 ? rnd(0.55, 0.78) : rnd(0.3, 0.48)),
         hue: amber ? rnd(22, 40) : (tier === 2 ? rnd(196, 222) : rnd(198, 224)),
         bright: tier === 2
@@ -264,7 +264,7 @@
       canvas.width = Math.floor(w * dpr);
       canvas.height = Math.floor(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = w < 700 ? 70 : Math.min(160, Math.round(w * h / 10000));
+      var n = w < 700 ? 78 : Math.min(175, Math.round(w * h / 9200));
       pts = [];
       for (var i = 0; i < n; i++) pts.push(make(Math.random() * w, Math.random() * h));
       if (reduceMotion && w && h) frame(performance.now(), true);
@@ -292,7 +292,7 @@
           if (p.x < -16) p.x = w + 12; else if (p.x > w + 16) p.x = -12;
         }
         ctx.shadowColor = 'hsla(' + p.hue + ',100%,62%,.9)';
-        ctx.shadowBlur = p.bright ? 22 : (p.r > 2 ? 14 : 8);
+        ctx.shadowBlur = p.bright ? 18 : (p.r > 1.6 ? 11 : 6);
         ctx.fillStyle = 'hsla(' + p.hue + ',100%,' + (p.hue < 60 ? 64 : 68) + '%,' + p.op + ')';
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
